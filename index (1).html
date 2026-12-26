@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>주담대 이자 절감 계산기</title>
+<style>
+:root{
+  --navy:#172844;
+  --navy-dark:#101D32;
+  --cream:#F6F3EC;
+  --card:#FFFFFF;
+  --gold:#C89B3C;
+  --gold-soft:#F7EDD4;
+  --text:#1B2432;
+  --muted:#5B6678;
+  --line:#E3DDD1;
+  --green:#1B7A4B;
+  --green-soft:#E7F5EE;
+  --red:#C2410C;
+  --red-soft:#FFF0E8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--text);font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;}
+body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 24px;}
+.hero{
+  background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+  color:#fff;
+  border-radius:20px;
+  padding:20px 18px 18px;
+  box-shadow:0 8px 24px rgba(16,29,50,0.16);
+}
+.hero h1{margin:0 0 6px;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-0.02em;}
+.hero p{margin:0;font-size:14px;line-height:1.5;color:#DCE4F0;}
+.badge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:rgba(200,155,60,0.22);border:1px solid rgba(238,197,102,0.55);color:#F7DA8B;font-size:12px;font-weight:700;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 16px;
+  margin-top:14px;
+  box-shadow:0 4px 14px rgba(23,40,68,0.05);
+}
+.section-title{font-size:16px;font-weight:800;margin:0 0 14px;color:var(--navy);}
+.field{margin-bottom:14px;}
+.field:last-child{margin-bottom:0;}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700;margin-bottom:6px;color:var(--text);}
+.field label span.hint{font-size:12px;font-weight:500;color:var(--muted);}
+.input-row{display:flex;align-items:center;border:2px solid #D8D2C5;border-radius:14px;background:#FCFBF8;padding:0 14px;min-height:54px;transition:border-color .15s;}
+.input-row:focus-within{border-color:var(--navy);background:#fff;}
+.input-row input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;
+  font-size:21px;font-weight:800;color:var(--text);padding:10px 0;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.input-row .unit{font-size:16px;font-weight:700;color:var(--muted);margin-left:8px;white-space:nowrap;}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.seg button{
+  min-height:48px;border:2px solid #D8D2C5;background:#FCFBF8;color:var(--text);
+  border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;padding:6px 4px;
+}
+.seg button.active{border-color:var(--navy);background:var(--navy);color:#fff;}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.presets button{
+  min-height:36px;padding:0 11px;border-radius:999px;border:1px solid #D8D2C5;
+  background:#fff;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer;
+}
+.presets button:active{transform:scale(0.97);}
+.result-card{
+  background:linear-gradient(180deg,#1B2F52 0%,#122038 100%);
+  color:#fff;
+  border-radius:20px;
+  padding:20px 18px;
+  margin-top:16px;
+  box-shadow:0 10px 26px rgba(16,29,50,0.18);
+}
+.result-title{font-size:14px;color:#CAD5E6;font-weight:700;margin:0 0 8px;}
+.big-num{font-size:34px;font-weight:900;color:#F8DA85;line-height:1.15;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
+.big-sub{font-size:14px;color:#DCE4F0;margin-top:6px;line-height:1.45;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.mini-box{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:12px;}
+.mini-box .k{font-size:12px;color:#CBD5E1;font-weight:600;}
+.mini-box .v{font-size:18px;font-weight:800;color:#fff;margin-top:4px;font-variant-numeric:tabular-nums;}
+.warn{margin-top:12px;padding:11px 12px;border-radius:12px;background:rgba(224,108,90,0.2);border:1px solid rgba(224,108,90,0.5);color:#FFD9D2;font-size:13px;font-weight:700;line-height:1.4;}
+.cta-box{
+  margin-top:14px;background:var(--gold-soft);border:1.5px solid #DEC07A;
+  border-radius:16px;padding:16px;
+}
+.cta-box h3{margin:0 0 6px;font-size:15px;color:#5A400D;font-weight:800;}
+.cta-box p{margin:0;font-size:13.5px;line-height:1.55;color:#5A4A28;}
+.cta-tag{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;}
+.foot{margin-top:14px;font-size:12px;line-height:1.6;color:var(--muted);text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>주담대 갈아타기, 1초 계산기</h1>
+    <p>앱 설치 · 로그인 없이 숫자만 넣으면<br>금리를 낮췄을 때 줄어드는 이자를 바로 계산합니다.</p>
+    <span class="badge">50대 돈 아끼는 계산노트 · 무료 맛보기</span>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">내 대출 숫자만 입력하세요</h2>
+
+    <div class="field">
+      <label for="bal">남은 대출 원금 <span class="hint">만 원 단위</span></label>
+      <div class="input-row">
+        <input id="bal" type="text" inputmode="numeric" value="20,000" placeholder="예: 20,000">
+        <span class="unit">만 원</span>
+      </div>
+      <div id="balKorean" style="margin-top:6px;padding:0 4px;font-size:15px;font-weight:800;color:var(--navy);">= 2억 원</div>
+      <div class="presets">
+        <button type="button" data-bal="10000">1억</button>
+        <button type="button" data-bal="20000">2억</button>
+        <button type="button" data-bal="30000">3억</button>
+        <button type="button" data-bal="40000">4억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="oldRate">현재 금리</label>
+      <div class="input-row">
+        <input id="oldRate" type="number" inputmode="decimal" value="4.6" min="0.1" max="20" step="0.1">
+        <span class="unit">%</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="newRate">갈아탈 후보 금리</label>
+      <div class="input-row">
+        <input id="newRate" type="number" inputmode="decimal" value="4.1" min="0.1" max="20" step="0.1">
+        <span class="unit">%</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="years">남은 대출 기간</label>
+      <div class="input-row">
+        <input id="years" type="number" inputmode="numeric" value="20" min="1" max="40" step="1">
+        <span class="unit">년</span>
+      </div>
+      <div class="presets">
+        <button type="button" data-years="2">2년</button>
+        <button type="button" data-years="5">5년</button>
+        <button type="button" data-years="10">10년</button>
+        <button type="button" data-years="20">20년</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>상환방식</label>
+      <div class="seg" id="methodSeg">
+        <button type="button" data-m="annuity" class="active">원리금균등</button>
+        <button type="button" data-m="equal_prin">원금균등</button>
+        <button type="button" data-m="bullet">만기일시</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-card" id="resultCard">
+    <p class="result-title">1개월차 단순 이자 절감액</p>
+    <div class="big-num" id="m1Save">약 83,333원</div>
+    <div style="margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(248,218,133,0.16);border:1px solid rgba(248,218,133,0.45);color:#FBE6A2;font-size:13.5px;font-weight:800;line-height:1.4;">이 금액은 중도상환수수료를 빼기 전 절감액입니다.</div>
+    <div class="big-sub" id="m1Sub" style="margin-top:8px;">금리 0.50%p 인하 기준 · 첫 해 단순 절감 약 100만 원</div>
+
+    <div class="grid2">
+      <div class="mini-box">
+        <div class="k">남은 만기 총 이자 절감</div>
+        <div class="v" id="totalSave">약 1,286만 원</div>
+      </div>
+      <div class="mini-box">
+        <div class="k">현재 → 대환 월 납입</div>
+        <div class="v" id="payDiff" style="font-size:15px;">128만 → 122만</div>
+      </div>
+    </div>
+
+    <div class="warn" id="warnBox" style="display:none;"></div>
+  </div>
+
+  <div class="cta-box">
+    <h3>절감액은 확인하셨죠?</h3>
+    <p>수수료까지 빼고도 이득인지, <b>본전 개월 판정판</b>에서 확인하세요.<br>출시 소식은 블로그 공지에서 알려드립니다.</p>
+    <span class="cta-tag">유료 판정판 · 출시 준비 중</span>
+  </div>
+
+  <p class="foot">
+    계산 기준 v1.1 · 2026-12-26 (PC용 구글시트와 동일 수식)<br>
+    ※ 고정금리 기준 단순 시뮬레이션이며, 변동금리·개인 조건에 따라 실제 금액은 달라집니다.<br>
+    ※ 입력하신 숫자는 어디에도 저장되거나 전송되지 않습니다. (금융 자문 아님)
+  </p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let method = 'annuity';
+
+function fmtWon(n){
+  return Math.round(n).toLocaleString('ko-KR') + '원';
+}
+function fmtMan(n){
+  const m = Math.round(n / 10000);
+  if(m >= 10000){
+    const eok = Math.floor(m / 10000);
+    const rem = m % 10000;
+    return rem ? `${eok}억 ${rem.toLocaleString('ko-KR')}만 원` : `${eok}억 원`;
+  }
+  return `${m.toLocaleString('ko-KR')}만 원`;
+}
+function calcTotalInterest(P, annualPct, nMonths, mode){
+  const r = (annualPct / 100) / 12;
+  if(r <= 0 || nMonths <= 0) return {total:0, firstPay: P / Math.max(1,nMonths)};
+  if(mode === 'bullet'){
+    return {total: P * r * nMonths, firstPay: P * r};
+  }
+  if(mode === 'equal_prin'){
+    const prin = P / nMonths;
+    const total = P * r * (nMonths + 1) / 2;
+    return {total, firstPay: prin + P * r};
+  }
+  const pmt = P * r / (1 - Math.pow(1 + r, -nMonths));
+  return {total: pmt * nMonths - P, firstPay: pmt};
+}
+function parseBal(){
+  const raw = ($('bal').value || '').replace(/[^0-9]/g, '');
+  if(!raw) return NaN;
+  return Number(raw);
+}
+function formatBalInput(){
+  const raw = ($('bal').value || '').replace(/[^0-9]/g, '');
+  if(!raw){ $('bal').value = ''; return; }
+  $('bal').value = Number(raw).toLocaleString('ko-KR');
+}
+function update(){
+  const balMan = parseBal();
+  const oldR = parseFloat($('oldRate').value);
+  const newR = parseFloat($('newRate').value);
+  const yrs = parseFloat($('years').value);
+  const warn = $('warnBox');
+
+  if(!isFinite(balMan)||!isFinite(oldR)||!isFinite(newR)||!isFinite(yrs)||balMan<=0||yrs<=0||oldR<0||newR<0){
+    $('balKorean').textContent = '숫자만 입력해 주세요';
+    $('m1Save').textContent = '숫자만 입력하세요';
+    $('m1Sub').textContent = '모든 칸에 0보다 큰 숫자를 넣어 주세요.';
+    $('totalSave').textContent = '-';
+    $('payDiff').textContent = '-';
+    warn.style.display = 'none';
+    return;
+  }
+
+  $('balKorean').textContent = '= ' + fmtMan(balMan * 10000);
+  const P = balMan * 10000;
+  const n = Math.round(yrs * 12);
+  const diffPct = oldR - newR;
+  const m1 = P * (diffPct / 100) / 12;
+  const y1 = m1 * 12;
+  const cOld = calcTotalInterest(P, oldR, n, method);
+  const cNew = calcTotalInterest(P, newR, n, method);
+  const totDiff = cOld.total - cNew.total;
+
+  $('m1Save').textContent = (m1 >= 0 ? '약 ' : '증가 ') + fmtWon(Math.abs(m1));
+  if(diffPct > 0){
+    $('m1Sub').textContent = `금리 ${diffPct.toFixed(2)}%p 인하 기준 · 첫 해 단순 절감 약 ${fmtMan(y1)}`;
+    $('totalSave').textContent = '약 ' + fmtMan(totDiff);
+    warn.style.display = yrs <= 3 ? 'block' : 'none';
+    warn.textContent = '남은 기간이 3년 이하입니다. 수수료·부대비용까지 빼면 오히려 손해일 수 있으니 꼭 확인하세요.';
+  } else if(diffPct === 0){
+    $('m1Sub').textContent = '현재 금리와 후보 금리가 같습니다.';
+    $('totalSave').textContent = '0원';
+    warn.style.display = 'none';
+  } else {
+    $('m1Sub').textContent = `후보 금리가 ${Math.abs(diffPct).toFixed(2)}%p 더 높습니다.`;
+    $('totalSave').textContent = '-' + fmtMan(Math.abs(totDiff));
+    warn.style.display = 'block';
+    warn.textContent = '갈아탈 금리가 현재보다 높아서 이자가 늘어납니다.';
+  }
+  $('payDiff').textContent = `${fmtMan(cOld.firstPay)} → ${fmtMan(cNew.firstPay)}`;
+}
+$('bal').addEventListener('input', () => { formatBalInput(); update(); });
+['oldRate','newRate','years'].forEach(id => $(id).addEventListener('input', update));
+document.querySelectorAll('[data-bal]').forEach(b => btnOrSet(b));
+function btnOrSet(b){
+  b.addEventListener('click', () => { $('bal').value = Number(b.dataset.bal).toLocaleString('ko-KR'); update(); });
+}
+document.querySelectorAll('[data-years]').forEach(b => b.addEventListener('click', () => { $('years').value = b.dataset.years; update(); }));
+document.querySelectorAll('#methodSeg button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#methodSeg button').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  method = btn.dataset.m;
+  update();
+}));
+update();
+</script>
+</body>
+</html>
