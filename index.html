@@ -21,6 +21,7 @@
   --red-soft:#FFF0E8;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
 html,body{margin:0;padding:0;background:var(--cream);color:var(--text);font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;}
 body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
 .wrap{max-width:560px;margin:0 auto;padding:18px 16px 24px;}
@@ -34,6 +35,32 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
 .hero h1{margin:0 0 6px;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-0.02em;}
 .hero p{margin:0;font-size:14px;line-height:1.5;color:#DCE4F0;}
 .badge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:rgba(200,155,60,0.22);border:1px solid rgba(238,197,102,0.55);color:#F7DA8B;font-size:12px;font-weight:700;}
+
+/* 내 상황 바로 고르기 */
+.quick{margin-top:14px;}
+.quick-title{margin:0 0 10px;font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
+.qbtn{
+  display:flex;align-items:center;gap:12px;min-height:74px;
+  background:var(--card);border:2px solid #D8D2C5;border-radius:16px;
+  padding:12px 14px;margin:0 0 10px;text-decoration:none;
+  box-shadow:0 3px 10px rgba(23,40,68,0.06);
+}
+.qbtn:active{transform:scale(0.99);}
+.qemoji{flex:0 0 auto;font-size:28px;line-height:1;}
+.qbody{display:grid;gap:3px;min-width:0;}
+.qmain{font-size:19.5px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.25;}
+.qsub{font-size:13px;font-weight:600;color:var(--muted);}
+.qgo{margin-left:auto;flex:0 0 auto;font-size:20px;font-weight:800;color:var(--gold);}
+.qbtn.qgold{border-color:var(--gold);background:var(--gold-soft);}
+.qbtn.qgold .qmain{color:#5A400D;}
+.qbtn.qgold .qsub{color:#7A6634;}
+.about{margin:2px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;}
+.about summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--navy);list-style:none;}
+.about summary::-webkit-details-marker{display:none;}
+.about summary::before{content:"▸ ";color:var(--gold);}
+.about[open] summary::before{content:"▾ ";}
+.about p{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted);}
+
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -42,6 +69,7 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
   margin-top:14px;
   box-shadow:0 4px 14px rgba(23,40,68,0.05);
 }
+#calc{scroll-margin-top:12px;}
 .section-title{font-size:16px;font-weight:800;margin:0 0 14px;color:var(--navy);}
 .field{margin-bottom:14px;}
 .field:last-child{margin-bottom:0;}
@@ -96,12 +124,53 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
 <body>
 <div class="wrap">
   <div class="hero">
-    <h1>주담대 갈아타기, 1초 계산기</h1>
-    <p>앱 설치 · 로그인 없이 숫자만 넣으면<br>금리를 낮췄을 때 줄어드는 이자를 바로 계산합니다.</p>
+    <h1>내 상황 버튼 하나 → 1분 판정</h1>
+    <p>앱 설치·로그인 없이 숫자만 넣으면 끝입니다.</p>
     <span class="badge">50대 돈 아끼는 계산노트 · 무료 맛보기</span>
   </div>
 
-  <div class="card">
+  <div class="quick">
+    <h2 class="quick-title">내 상황 바로 고르기</h2>
+    <a class="qbtn" href="#calc">
+      <span class="qemoji">🏠</span>
+      <span class="qbody">
+        <span class="qmain">집 대출 갈아탈까?</span>
+        <span class="qsub">아래에서 바로 계산 ↓</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+    <a class="qbtn" href="./pension.html">
+      <span class="qemoji">👴</span>
+      <span class="qbody">
+        <span class="qmain">국민연금 더 낼까?</span>
+        <span class="qsub">반납? 추납? 1분 판정</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+    <a class="qbtn" href="./health.html">
+      <span class="qemoji">🏥</span>
+      <span class="qbody">
+        <span class="qmain">퇴직 후 건보료 얼마?</span>
+        <span class="qsub">세 가지 길 한눈 비교</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+    <a class="qbtn qgold" href="./bundle.html">
+      <span class="qemoji">📦</span>
+      <span class="qbody">
+        <span class="qmain">3개 한 번에 보기</span>
+        <span class="qsub">가격표 · 구매 방법</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+
+    <details class="about">
+      <summary>이 계산기가 뭐하는 건가요?</summary>
+      <p>앱 설치·로그인 없이 숫자만 넣으면 금리를 낮췄을 때 줄어드는 이자를 바로 계산합니다. 입력한 숫자는 기기 밖으로 나가지 않습니다.</p>
+    </details>
+  </div>
+
+  <div class="card" id="calc">
     <h2 class="section-title">내 대출 숫자만 입력하세요</h2>
 
     <div class="field">
