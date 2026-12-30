@@ -371,6 +371,28 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 /* 0. 구매 문의 안내 배너 */
 .prep-bar{background:var(--gold-bg);color:#5A430E;border-bottom:1.5px solid var(--gold-line);padding:11px 16px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.55;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:anywhere;}
 .prep-bar b{color:var(--navy);font-weight:800;}
+/* 0.6 차액 고정표 · 1회용 번호 안내 */
+.qp-coupon{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px;}
+.qp-coupon .qp-title{font-size:19px;}
+.cp-lead{font-size:13.5px;color:var(--muted);margin:0 0 10px;line-height:1.6;}
+.cp-lead b{color:var(--navy);}
+.diff-tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:0 0 10px;}
+.diff-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,0.85fr) minmax(0,1.05fr);border-top:1px solid var(--line-2);font-size:12.5px;}
+.diff-row:first-child{border-top:none;}
+.diff-row > span{padding:8px 7px;line-height:1.45;overflow-wrap:anywhere;}
+.diff-head{background:var(--navy);color:#fff;font-weight:800;font-size:11.5px;}
+.diff-k{background:var(--soft);font-weight:800;color:var(--navy);}
+.diff-p{background:var(--gold-bg);font-weight:800;color:var(--navy);}
+.diff-c{color:var(--muted);font-size:11.5px;}
+.cp-rules{list-style:none;display:grid;gap:7px;margin:0;padding:0;}
+.cp-rules li{position:relative;font-size:13px;line-height:1.6;padding:9px 11px 9px 30px;background:#FBFAF6;border:1px solid var(--line-2);border-radius:10px;}
+.cp-rules li::before{content:"✓";position:absolute;left:10px;top:8px;color:var(--gold);font-weight:800;font-size:13px;}
+.cp-rules b{color:var(--navy);}
+@media (max-width:360px){
+  .diff-row{font-size:11.5px;}
+  .diff-row > span{padding:7px 5px;}
+  .diff-c{font-size:10.5px;}
+}
 </style>
 </head>
 <body>
@@ -427,12 +449,51 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     <a class="qp-more" href="#pricing">가격 자세히 · 정직 비교표 보기 ↓</a>
   </div>
 
+  <div class="qp-coupon" id="coupon">
+    <h2 class="qp-title">이미 산 분 차액 · 1회용 번호</h2>
+    <p class="cp-lead">1개 먼저 사고 나중에 2·3개 묶음으로 바꾸실 때는 <b>이미 내신 금액을 빼고 차액만</b> 내시면 됩니다. 차액은 아래 금액으로 고정입니다.</p>
+    <div class="diff-tbl" role="table" aria-label="등급별 차액 고정표">
+      <div class="diff-row diff-head" role="row">
+        <span role="columnheader">바꾸는 경우</span>
+        <span role="columnheader">추가 금액</span>
+        <span role="columnheader">계산</span>
+      </div>
+      <div class="diff-row" role="row">
+        <span class="diff-k" role="rowheader">1개 → 2개 묶음</span>
+        <span class="diff-p" role="cell">12,100원</span>
+        <span class="diff-c" role="cell">27,000 − 14,900</span>
+      </div>
+      <div class="diff-row" role="row">
+        <span class="diff-k" role="rowheader">1개 → 3개 묶음</span>
+        <span class="diff-p" role="cell">24,100원</span>
+        <span class="diff-c" role="cell">39,000 − 14,900</span>
+      </div>
+      <div class="diff-row" role="row">
+        <span class="diff-k" role="rowheader">2개 → 3개 묶음</span>
+        <span class="diff-p" role="cell">12,000원</span>
+        <span class="diff-c" role="cell">39,000 − 27,000</span>
+      </div>
+      <div class="diff-row" role="row">
+        <span class="diff-k" role="rowheader">입문형 3,900원 → 같은 주제 14,900원 정식판</span>
+        <span class="diff-p" role="cell">11,000원</span>
+        <span class="diff-c" role="cell">14,900 − 3,900 (정식판 출시 예정)</span>
+      </div>
+    </div>
+    <ul class="cp-rules">
+      <li>구매 확정 메일에 <b>영문 대문자+숫자 10자리 이상</b> 일회용 번호를 <b>한 번만</b> 보내드립니다.</li>
+      <li>번호 1개당 할인은 <b>1번만</b>. <b>여러 번호 합산 사용은 안 됩니다.</b> 남에게 넘겨도 먼저 쓴 1명만 할인됩니다.</li>
+      <li><b>1회용이라 분실하면 재발급이 어렵습니다.</b> 메일을 지우지 말고 사진으로 보관해 주세요.</li>
+      <li>번호 유효기간은 <b>발송일로부터 1년</b>입니다.</li>
+      <li>이름·이메일은 정상 거래가 끝나면 바로 삭제합니다. 그래서 원본 번호 대신 <b>해시값(되돌릴 수 없는 변환값) · 구매 등급 · 미사용/사용완료</b>만 보관합니다.</li>
+    </ul>
+  </div>
+
   <div class="qp-steps">
     <h2 class="qp-title">구매는 딱 3단계</h2>
     <ol>
       <li><span class="no">1</span><span><b>메일·댓글로 문의</b><small><b>kunwon73@gmail.com</b>으로 상품 이름(1호·2호·3호)을 적어 보내 주세요.</small></span></li>
       <li><span class="no">2</span><span><b>입금</b><small>안내 받은 계좌로 입금하면 끝.</small></span></li>
-      <li><span class="no">3</span><span><b>24시간 내 발송</b><small>입금 확인 후 개별 파일로 보내드립니다. 발송 전에는 전액 환불.</small></span></li>
+      <li><span class="no">3</span><span><b>24시간 내 발송</b><small>입금 확인 후 개별 파일로 보내드립니다. 메일에 1회용 번호도 함께 적어 보냅니다. 발송 전에는 전액 환불.</small></span></li>
     </ol>
   </div>
 </section>
@@ -720,6 +781,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     </div>
   </div>
   <p class="fine">※ 정가는 개별 가격(14,900원)을 그대로 더한 금액입니다. 부풀린 정가·기간 한정 문구는 넣지 않았습니다. 2개 묶음은 세 상품 중 원하는 2개를 고르시면 됩니다.</p>
+  <p class="fine">※ 1개 먼저 사신 분이 나중에 2·3개 묶음으로 바꾸실 때 내는 차액은 <b>12,100원 · 24,100원 · 12,000원</b>으로 고정되어 있고, 입문형 3,900원에서 같은 주제 정식판(14,900원)으로 바꾸실 때는 <b>11,000원</b>(정식판 출시 예정)입니다. 구매 확정 메일에 드리는 일회용 번호로 확인하며, 자세한 규칙은 맨 위 ‘차액 · 1회용 번호’ 안내를 봐 주세요.</p>
 </section>
 
 <!-- 6. 자주 묻는 질문 -->
@@ -728,7 +790,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     <span class="sec-no">6</span>
     <div>
       <p class="sec-kicker">사기 전에 많이 묻는 질문</p>
-      <h2>자주 묻는 질문 5가지</h2>
+      <h2>자주 묻는 질문 6가지</h2>
     </div>
   </div>
   <div class="faq">
@@ -750,6 +812,10 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   <div class="faq">
     <h3><span class="q">Q</span> 개인정보를 넣어야 하나요? 환불 규정은?</h3>
     <p>아니요. 이름·계좌번호·주민등록번호 같은 개인정보는 넣지 않습니다. 입력한 숫자는 내 기기 안에서만 계산되고 서버로 전송하지 않습니다. 주문 시 받는 이메일 주소와 입금자명은 발송 및 입금 확인에만 최소한으로 사용하고 정상 거래 완료 즉시 파기합니다(법정 보관 의무가 있는 최소 거래 기록 제외). 주민등록번호·계좌 비밀번호·금융회사 로그인 정보 등 민감한 정보는 어떠한 경우에도 요구하지 않습니다. 입금 확인 후 24시간 이내에 발송하며, <b>발송 전에는 전액 환불</b>됩니다. 전자상거래법상 제공이 개시된 디지털 파일 특성상 정상 발송 후 단순 변심 환불은 제한되지만, <b>파일 오류나 미수신 시 재발송 또는 환불</b>해 드립니다. 결제 전에 구성과 미리보기를 꼭 확인하세요.</p>
+  </div>
+  <div class="faq">
+    <h3><span class="q">Q</span> 1개 사고 나중에 묶음으로 바꾸면 얼마 더 내나요? 번호를 잃어버리면?</h3>
+    <p>차액은 1개 → 2개 묶음 12,100원, 1개 → 3개 묶음 24,100원, 2개 → 3개 묶음 12,000원으로 고정입니다. 입문형 3,900원에서 같은 주제 정식판(14,900원)으로 바꾸실 때는 11,000원을 더하시면 됩니다(정식판 출시 예정). 구매 확정 메일에 보내드린 영문 대문자+숫자 10자리 이상 일회용 번호를 알려 주시면 되고, 번호 1개당 할인은 1번만·여러 번호 합산은 불가·분실 시 재발급 불가(메일을 지우지 말고 사진으로 보관)·유효기간은 발송일로부터 1년입니다.</p>
   </div>
 </section>
 
