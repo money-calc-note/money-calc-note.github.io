@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1·2·3호 한 장 결정 판정판 3종 비교 · 패키지 가격표 | 돈셈표 · 50대 돈 아끼는 계산노트</title>
-<meta name="description" content="주담대(1호) · 국민연금(2호) · 건강보험료(3호) 한 장 결정 판정판 3종을 한눈에 비교하는 통합 안내 페이지. 개별 1개 14,900원 · 2개 묶음 27,000원 · 3개 묶음 39,000원, 실제 개별가 기준 정직한 할인 비교표와 FAQ를 담았습니다.">
+<title>전체 상품 카탈로그 | 돈셈표 · 50대 돈 아끼는 계산노트</title>
+<meta name="description" content="돈셈표 전체 상품 카탈로그 — 상단 고정 바로가기 바, 실시간 검색(유사단어 지원), 분야별 필터 탭, 상품 카드 4종(입문형 3,900원 · 1호 주담대 · 2호 국민연금 · 3호 건강보험료). 개별 1개 14,900원 · 2개 묶음 27,000원 · 3개 묶음 39,000원, 실제 개별가 기준 정직한 할인 비교표와 FAQ를 담았습니다.">
 <style>
 :root{
   --navy:#14213D;--navy-2:#1D3158;--navy-3:#27406F;
@@ -70,7 +70,7 @@ ul,ol{margin:0;padding:0;}
 .fit li::before{content:"·";position:absolute;left:4px;top:-1px;font-weight:800;color:var(--gold);font-size:20px;line-height:1.2;}
 .fit-no li::before{color:#8A94A8;}
 
-/* 3. 구성품 4종 */
+/* 3. 파일 4개 */
 .parts{list-style:none;display:grid;gap:12px;}
 .part{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px 14px;box-shadow:0 2px 10px rgba(20,33,61,.04);}
 .part-head{display:flex;gap:11px;align-items:flex-start;margin-bottom:9px;}
@@ -395,11 +395,134 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   .diff-row > span{padding:7px 5px;}
   .diff-c{font-size:10.5px;}
 }
+
+/* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) ══ */
+.gnav{position:sticky;top:0;z-index:100;background:var(--navy,#14213D);border-bottom:2px solid var(--gold,#C99A2E);box-shadow:0 2px 12px rgba(20,33,61,.28);}
+.gnav-in{max-width:720px;margin:0 auto;display:flex;align-items:stretch;gap:6px;padding:8px 10px;}
+.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.6);background:rgba(255,255,255,.08);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;}
+.gnav-btn.is-on{background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);}
+.gnav-btn:active{transform:scale(.98);}
+.gnav-search{flex:0 0 auto;background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);padding:0 11px;}
+@media (max-width:389px){
+  .gnav-in{gap:5px;padding:8px 8px;}
+  .gnav-btn{font-size:12.5px;letter-spacing:-0.04em;padding:0 3px;}
+  .gnav-search{padding:0 8px;}
+}
+@media (max-width:339px){
+  .gnav-in{gap:4px;padding:7px 6px;}
+  .gnav-btn{font-size:11.5px;letter-spacing:-0.045em;padding:0 2px;}
+  .gnav-search{padding:0 6px;}
+}
+/* 고정 바(.gnav, 높이 60~62px)에 앵커 제목이 가리지 않도록 넉넉히 */
+[id]{scroll-margin-top:76px;}
+
+/* ══ 0.7 전체 상품 카탈로그: 검색(유사단어) · 분야 탭 · 카드 4종 ══ */
+.cat-hero{position:relative;background:linear-gradient(155deg,#14213D,#1A2C52 58%,#20365F);color:var(--cream);padding:15px 16px 17px;}
+.cat-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));}
+.cat-hero-top{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.cat-h1{font-size:25px;font-weight:800;color:#fff;margin:0 0 4px;letter-spacing:-0.035em;line-height:1.25;}
+.cat-lead{font-size:13.5px;color:#DCE3F0;margin:0 0 11px;line-height:1.5;}
+.cat-lead b{color:var(--gold-2);}
+.search{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0;}
+.search-box{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:0 4px 0 12px;min-height:54px;min-width:0;width:100%;box-shadow:0 4px 14px rgba(0,0,0,.2);}
+.search-box:focus-within{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(247,218,139,.5),0 4px 14px rgba(0,0,0,.2);}
+.search-ic{flex:0 0 auto;font-size:18px;line-height:1;color:var(--navy);}
+.search-input{flex:1 1 0;width:0;min-width:0;height:48px;border:0;outline:0;background:transparent;font-family:inherit;font-size:17px;font-weight:800;color:var(--ink);padding:0;letter-spacing:-0.01em;word-break:normal;}
+.search-input::placeholder{color:#77818F;font-weight:600;font-size:16px;letter-spacing:-0.02em;}
+.search-clear{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--navy);font-size:26px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.search-clear[hidden]{display:none;}
+.search-clear:active{background:var(--gold-bg);}
+.search-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.chips-label{font-size:11.5px;font-weight:700;color:#B9C4DA;margin-right:1px;}
+.chip-q{min-height:32px;border:1px solid rgba(227,191,107,.55);border-radius:999px;background:rgba(255,255,255,.08);color:var(--gold-2);font-size:13px;font-weight:800;padding:0 12px;cursor:pointer;letter-spacing:-0.01em;}
+.chip-q:active{background:var(--gold-2);color:var(--navy);}
+.cat-list{padding:0 0 6px;}
+.tabs-wrap{padding:13px 13px 0;}
+.tabs{display:flex;flex-wrap:nowrap;gap:7px;}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:14px;font-weight:800;padding:0 13px;cursor:pointer;white-space:nowrap;letter-spacing:-0.02em;line-height:1.2;}
+.tab .cnt{font-size:12px;font-weight:800;margin-left:4px;opacity:.75;}
+.tab.is-on{background:var(--navy);border-color:var(--navy);color:var(--gold-2);}
+.tab.is-on .cnt{opacity:.9;}
+.result-count{margin:11px 16px 3px;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-0.01em;}
+.cards{display:grid;gap:12px;padding:8px 14px 4px;}
+.pcard{display:block;background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 10px rgba(20,33,61,.05);}
+.pcard:active{transform:scale(.995);}
+.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;}
+.pbadge{display:inline-flex;align-items:center;font-size:13px;font-weight:800;border-radius:8px;padding:3px 10px;line-height:1.35;white-space:nowrap;}
+.pbadge-intro{background:var(--gold-bg);border:1.5px solid var(--gold);color:#5A430E;}
+.pbadge-no{background:var(--navy);color:var(--gold-2);}
+.pcard-price{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-0.03em;white-space:nowrap;line-height:1.2;}
+.pcard-name{display:block;font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-0.025em;line-height:1.36;margin:0 0 6px;}
+.pcard-effect{display:block;font-size:14.5px;font-weight:600;color:#2B3345;line-height:1.6;margin:0 0 10px;}
+.pcard-note{display:block;font-size:12px;font-weight:700;color:#8A5A00;line-height:1.5;margin:-4px 0 10px;}
+.pcard-go{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:11px;background:var(--navy);color:var(--gold-2);font-size:15px;font-weight:800;letter-spacing:-0.01em;}
+.empty{margin:6px 14px 6px;background:#fff;border:1.5px dashed var(--gold);border-radius:16px;padding:22px 16px 20px;text-align:center;}
+.empty[hidden]{display:none;}
+.empty-msg{margin:0 0 14px;font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.6;letter-spacing:-0.02em;}
+.empty-btn{min-height:46px;border:0;border-radius:12px;background:var(--navy);color:var(--gold-2);font-size:15px;font-weight:800;padding:0 24px;cursor:pointer;letter-spacing:-0.01em;}
+.intro-note{display:grid;gap:2px;background:var(--gold-bg);border:1.5px solid var(--gold-line);border-radius:13px;padding:11px 13px;margin:0 0 12px;font-size:13px;line-height:1.55;}
+.intro-note b{color:var(--navy);font-size:13.5px;}
+.intro-note span{color:#5A430E;font-weight:600;}
+@media (min-width:600px){.cards{grid-template-columns:1fr 1fr;}}
+@media (max-width:389px){
+  .tabs{gap:5px;}
+  .tab{font-size:13px;padding:0 12px;}
+}
+@media (max-width:339px){
+  .tabs-wrap{padding:12px 10px 0;}
+  .tabs{gap:4px;}
+  .tab{font-size:12.2px;padding:0 11px;}
+  .tab .cnt{font-size:11px;margin-left:3px;}
+}
 </style>
 </head>
 <body>
+<nav class="gnav" id="gnav" aria-label="빠른 바로가기">
+  <div class="gnav-in">
+    <a class="gnav-btn is-on" id="navAll" href="#catalog" aria-current="page">전체 상품</a>
+    <a class="gnav-btn" href="./starter-salary-2027.html">입문 3,900원</a>
+    <a class="gnav-btn" href="#pricing">가격표</a>
+    <a class="gnav-btn" href="#howto">구매법</a>
+    <a class="gnav-btn gnav-search" id="navSearch" href="#search" aria-label="검색창으로 이동">🔍 검색</a>
+  </div>
+</nav>
 <div class="page">
 <div class="prep-bar" role="note">구매 문의는 <b>kunwon73@gmail.com</b> 또는 블로그 댓글로 남겨 주세요. 입금 확인 후 24시간 안에 개별 파일로 보내드립니다.</div>
+
+<!-- 0.6 전체 상품 카탈로그: 검색(유사단어) · 분야 탭 · 카드 4종 -->
+<header class="cat-hero" id="catalog">
+  <div class="cat-hero-top">
+    <span class="brand">돈셈표 · 50대 돈 아끼는 계산노트</span>
+    <span class="chip">전체 상품 4개</span>
+  </div>
+  <h1 class="cat-h1">전체 상품 카탈로그</h1>
+  <p class="cat-lead">내 상황에 맞는 판정판을 <b>한눈에</b> 찾고, 필요한 것만 고르세요.</p>
+  <div class="search" role="search" id="search">
+    <div class="search-box" id="searchWrap">
+      <span class="search-ic" aria-hidden="true">🔍</span>
+      <input id="q" class="search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 건보료, 대출, 연금, 월급" aria-label="상품 검색 (예: 건보료, 대출, 연금, 월급)">
+      <button id="qClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div class="search-chips" aria-label="추천 검색어">
+      <span class="chips-label">추천 검색어</span>
+      <button type="button" class="chip-q" data-q="월급">월급</button>
+      <button type="button" class="chip-q" data-q="대출">대출</button>
+      <button type="button" class="chip-q" data-q="연금">연금</button>
+      <button type="button" class="chip-q" data-q="건보료">건보료</button>
+    </div>
+  </div>
+</header>
+<section class="cat-list" aria-label="상품 목록">
+  <div class="tabs-wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="분야별 상품 거르기"></div>
+  </div>
+  <p class="result-count" id="resultCount" aria-live="polite">전체 상품 4개</p>
+  <div class="cards" id="cards"></div>
+  <div class="empty" id="empty" hidden>
+    <p class="empty-msg">일치하는 상품이 없어요. 다른 단어(예: 건보료, 대출, 연금, 월급)로 찾아보세요.</p>
+    <button type="button" class="empty-btn" id="showAll">전체 보기</button>
+  </div>
+</section>
 
 <!-- 0.5 내 상황 바로 고르기 + 가격 1줄 표 + 구매 3단계 -->
 <section class="quick-pick" id="pick">
@@ -490,7 +613,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     </ul>
   </div>
 
-  <div class="qp-steps">
+  <div class="qp-steps" id="howto">
     <h2 class="qp-title">구매는 딱 3단계</h2>
     <ol>
       <li><span class="no">1</span><span><b>메일·댓글로 문의</b><small><b>kunwon73@gmail.com</b>으로 상품 이름(1호·2호·3호)을 적어 보내 주세요.</small></span></li>
@@ -717,6 +840,11 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   </div>
   <p class="sec-lead">세 상품 모두 같은 방식(폰 계산기 · 엑셀 4시트 · 9쪽 안내판 · 사용법)으로 만든 판정판입니다. 필요한 만큼만 고르세요. <b>할인은 개별가 14,900원을 그대로 더한 금액에서 뺀 실제 차액</b>만 적었습니다.</p>
 
+      <div class="intro-note" role="note">
+        <b>입문형 3,900원은 따로 파는 단품입니다.</b>
+        <span>1·2·3호 정식판 묶음 할인(2개 27,000원 · 3개 39,000원)에는 들어가지 않습니다.</span>
+      </div>
+
   <div class="price-grid">
     <div class="pr-card">
       <span class="pr-tag">개별 1개</span>
@@ -727,14 +855,14 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     <div class="pr-card pr-deal">
       <span class="pr-tag">2개 묶음 · 2,800원 할인</span>
       <h3>27,000원</h3>
-      <p class="pr-who">세 상품 중 <b>원하는 2개</b> · 구성품 4종 × 2세트</p>
-      <p class="pr-orig">정가 29,800원 · 할인율 9.4% · 1개당 13,500원</p>
+      <p class="pr-who">세 상품 중 <b>원하는 2개</b> · 파일 4개 × 2세트</p>
+      <p class="pr-orig">개별가 합계 29,800원 · 할인율 9.4% · 1개당 13,500원</p>
     </div>
     <div class="pr-card pr-deal">
       <span class="pr-tag">3개 묶음 · 5,700원 할인</span>
       <h3>39,000원</h3>
-      <p class="pr-who"><b>1호 + 2호 + 3호 전체</b> · 구성품 4종 × 3세트</p>
-      <p class="pr-orig">정가 44,700원 · 할인율 12.8% · 1개당 13,000원</p>
+      <p class="pr-who"><b>1호 + 2호 + 3호 전체</b> · 파일 4개 × 3세트</p>
+      <p class="pr-orig">개별가 합계 44,700원 · 할인율 12.8% · 1개당 13,000원</p>
     </div>
   </div>
 
@@ -852,6 +980,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     <li>이 상품은 참고용 시산표이며 개인 맞춤형 금융·세무·법률 자문이 아닙니다. 최종 자격과 금액은 은행·공단(1355·1577-1000)에 확인하세요.</li>
     <li>입금 확인 후 24시간 이내에 발송하며, <b>발송 전에는 전액 환불</b>됩니다. 디지털 콘텐츠 특성상 파일 다운로드·제공이 개시된 이후에는 전자상거래법에 따라 청약철회(환불)가 제한되지만, <b>파일 오류·미수신 시 재발송 또는 환불</b>해 드립니다. 결제 전 구성을 꼭 확인하세요.</li>
     <li>주문 시 이메일 주소와 입금자명은 발송 및 입금 확인에만 최소한으로 사용하고, 정상 거래 완료 즉시 파기합니다(법정 보관 의무가 있는 최소 거래 기록 제외). 주민등록번호·계좌 비밀번호·금융회사 로그인 정보 등 민감한 정보는 어떠한 경우에도 요구하지 않습니다.</li>
+    <li>이 페이지의 검색어는 내 기기 안에서만 쓰이며 서버로 전송·저장되지 않습니다.</li>
     <li>제작 과정에 AI 도구를 보조로 활용했으며, 수식·기준 수치·예시는 독립 검산을 거쳤습니다.</li>
     <li>이 상품은 구매자 본인 전용이며, 무단 공유·재배포·재판매를 금지합니다(저작권법 보호).</li>
   </ol>
@@ -870,5 +999,217 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 </footer>
 
 </div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   전체 상품 카탈로그 — 새 상품은 PRODUCTS 배열에 1개만 추가하면
+   카드 · 분야 탭 · 유사단어 검색에 자동 반영됩니다.
+   검색어는 내 기기 안에서만 처리하며 서버로 전송·저장하지 않습니다.
+   ══════════════════════════════════════════════════════════════════ */
+const CATEGORIES = [
+  { key: 'all',     label: '전체' },
+  { key: 'salary',  label: '월급' },
+  { key: 'loan',    label: '대출' },
+  { key: 'pension', label: '연금' },
+  { key: 'health',  label: '건보료' }
+];
+
+const PRODUCTS = [
+  {
+    id: 'starter', cat: 'salary', badge: '입문형', badgeCls: 'pbadge-intro',
+    price: '3,900원',
+    name: '2027년 월급에서 더 빠지는 4대보험 한 장 판정표',
+    effect: '월급 400만 원(비과세 식대 20만 원 포함)이면 2026년보다 매달 +14,330원 · 1년 +171,960원 (가정 예시)',
+    note: '※ 3,900원 단품 · 1·2·3호 묶음 할인 대상 아님',
+    href: './starter-salary-2027.html',
+    keywords: [
+      '월급','봉급','급여','급여명세서','실수령','실수령액','4대보험','사대보험','세금','공제',
+      '월급떼는돈','식대','밥값','비과세','2027','내년','직장인','회사원','떼가는돈',
+      '4대보험료','월급명세서','월급계산','급여계산','연봉','요율','인상','2027년','새해','월급날','빠지는돈','공제액'
+    ]
+  },
+  {
+    id: 'mortgage', cat: 'loan', badge: '1호', badgeCls: 'pbadge-no',
+    price: '14,900원',
+    name: '주담대 대환·중도상환 손익 판정판',
+    effect: '주담대 갈아타기, 수수료까지 빼고 본전 몇 개월? 한눈에 비교',
+    href: './mortgage.html',
+    keywords: [
+      '주담대','주택담보대출','집대출','집담보','담보대출','대출','은행','금리','이자','갈아타기',
+      '갈아타','대환','대환대출','중도상환','수수료','원금','갚기','갚을지','보금자리론','변동금리',
+      '고정금리','아파트대출','집이자','이자율','대출금리','주택담보','아파트담보대출','집담보대출','빚','빚갚기',
+      '상환','중도상환수수료','갈아탈까','디딤돌','정식판'
+    ]
+  },
+  {
+    id: 'pension', cat: 'pension', badge: '2호', badgeCls: 'pbadge-no',
+    price: '14,900원',
+    name: '국민연금 반납·추납 판정표',
+    effect: '국민연금 반납·추납, 얼마 내고 한 달에 얼마 더 받고 몇 살부터 이득인지 한눈에 비교',
+    href: './pension.html',
+    keywords: [
+      '국민연금','연금','노후','노후연금','은퇴연금','반납','반환일시금','추납','추후납부','더낼까',
+      '수령액','얼마받나','공단','1355','가입기간','10년','연금액','노령연금','수령나이','받는나이',
+      '반환금','추납보험료','반납금','연금수령','국민연금공단','가입이력','크레딧','추가납부','더내기','정식판'
+    ]
+  },
+  {
+    id: 'health', cat: 'health', badge: '3호', badgeCls: 'pbadge-no',
+    price: '14,900원',
+    name: '퇴직 후 건강보험료 한 장 결정 판정표',
+    effect: '퇴직하면 건강보험료, 세 가지 길 중 어디가 유리한지 한 장으로 비교',
+    href: './health.html',
+    keywords: [
+      '건강보험','건강보험료','건보','건보료','의료보험','의보','퇴직','퇴직후','은퇴','회사그만',
+      '그만두면','임의계속','임의계속가입','지역가입자','직장가입자','피부양자','공단','1577','보험료',
+      '15771000','퇴사','그만둘때','지역보험','임의계속신청','피부양자등록','건강보험증','장기요양','요양보험료','세대주',
+      '가족보험','퇴직후건강보험','회사그만두고','정식판'
+    ]
+  }
+];
+
+/* 검색 — 정규화(소문자·공백·특수문자 제거) + 유사단어 사전 + 토큰별 매칭 */
+const SUFFIXES = ['으로서','으로써','에서는','에서도','에게서','한테서','까지','부터','처럼','보다','이나','라도','으로','에게','한테','에서','하고','이랑','은','는','이','가','을','를','에','의','도','로','와','과','만','요'];
+
+function norm(s){
+  return (s || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+const HAYSTACK = {};
+PRODUCTS.forEach(p => {
+  const catLabel = (CATEGORIES.find(c => c.key === p.cat) || {}).label || '';
+  HAYSTACK[p.id] = norm([p.badge, p.name, p.effect, p.note || '', catLabel, p.keywords.join(' ')].join(' '));
+});
+
+function tokenHit(token, hay){
+  if (!token) return true;
+  if (hay.includes(token)) return true;
+  for (let i = 0; i < SUFFIXES.length; i++){
+    const suf = SUFFIXES[i];
+    if (token.length - suf.length >= 2 && token.endsWith(suf)){
+      if (hay.includes(token.slice(0, -suf.length))) return true;
+    }
+  }
+  return false;
+}
+
+function matchesQuery(p, tokens){
+  if (!tokens.length) return true;
+  const hay = HAYSTACK[p.id];
+  return tokens.every(t => tokenHit(t, hay));
+}
+
+const state = { tab: 'all' };
+const $ = id => document.getElementById(id);
+const inputEl = $('q');
+const clearEl = $('qClear');
+const tabsEl = $('tabs');
+const cardsEl = $('cards');
+const countEl = $('resultCount');
+const emptyEl = $('empty');
+
+CATEGORIES.forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tab';
+  b.dataset.cat = c.key;
+  b.innerHTML = c.key === 'all' ? c.label + ' <span class="cnt">(' + PRODUCTS.length + ')</span>' : c.label;
+  b.addEventListener('click', () => { state.tab = c.key; render(); });
+  tabsEl.appendChild(b);
+});
+
+function cardHTML(p){
+  return '<a class="pcard" href="' + p.href + '" data-id="' + p.id + '" data-cat="' + p.cat + '">' +
+    '<span class="pcard-top"><span class="pbadge ' + p.badgeCls + '">' + p.badge + '</span><span class="pcard-price">' + p.price + '</span></span>' +
+    '<span class="pcard-name">' + p.name + '</span>' +
+    '<span class="pcard-effect">' + p.effect + '</span>' +
+    (p.note ? '<span class="pcard-note">' + p.note + '</span>' : '') +
+    '<span class="pcard-go">자세히 보기 →</span>' +
+  '</a>';
+}
+
+function render(){
+  const raw = inputEl.value || '';
+  const hasQuery = raw.trim().length > 0;
+  const tokens = raw.trim().split(/\s+/).map(norm).filter(Boolean);
+
+  const list = PRODUCTS.filter(p =>
+    (state.tab === 'all' || p.cat === state.tab) && matchesQuery(p, tokens)
+  );
+
+  tabsEl.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.cat === state.tab;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  clearEl.hidden = raw.length === 0;
+
+  cardsEl.innerHTML = list.map(cardHTML).join('');
+  emptyEl.hidden = list.length !== 0;
+
+  if (hasQuery){
+    countEl.textContent = '검색 결과 ' + list.length + '개';
+  } else if (state.tab === 'all'){
+    countEl.textContent = '전체 상품 ' + list.length + '개';
+  } else {
+    const lbl = CATEGORIES.find(c => c.key === state.tab).label;
+    countEl.textContent = lbl + ' 상품 ' + list.length + '개';
+  }
+}
+
+/* 입력 즉시 실시간 필터 — 검색어를 치면 활성 탭을 '전체'로 맞춰 전체 범위에서 찾음 */
+inputEl.addEventListener('input', () => {
+  if (inputEl.value.trim() !== '') state.tab = 'all';
+  render();
+});
+inputEl.addEventListener('keydown', e => { if (e.key === 'Escape'){ inputEl.value = ''; render(); } });
+
+clearEl.addEventListener('click', () => { inputEl.value = ''; render(); });
+
+$('showAll').addEventListener('click', () => {
+  inputEl.value = '';
+  state.tab = 'all';
+  render();
+});
+
+document.querySelectorAll('.chip-q').forEach(chip => {
+  chip.addEventListener('click', () => {
+    inputEl.value = chip.dataset.q;
+    state.tab = 'all';
+    render();
+    try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
+  });
+});
+
+/* 상단 고정 바: 🔍 검색 버튼 → 검색창이 고정 바 바로 아래로 오게 스크롤 + #q 포커스(기존 검색어는 전체 선택) */
+function jumpToSearch(){
+  const box = $('search') || inputEl;
+  const gnav = $('gnav');
+  const gh = gnav ? gnav.getBoundingClientRect().height : 0;
+  const y = Math.max(0, Math.round(box.getBoundingClientRect().top + window.pageYOffset - gh - 8));
+  try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+  catch (e) { window.scrollTo(0, y); }
+  try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
+  if (inputEl.value){ try { inputEl.select(); } catch (e) {} }
+}
+
+$('navSearch').addEventListener('click', e => { e.preventDefault(); jumpToSearch(); });
+
+$('navAll').addEventListener('click', () => {
+  inputEl.value = '';
+  state.tab = 'all';
+  render();
+});
+
+function handleSearchHash(){
+  if (location.hash === '#search') jumpToSearch();
+}
+handleSearchHash();
+window.addEventListener('load', handleSearchHash);
+window.addEventListener('hashchange', handleSearchHash);
+
+render();
+</script>
 </body>
 </html>
