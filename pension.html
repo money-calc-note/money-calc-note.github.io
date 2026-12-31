@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국민연금 반납·추납 한 장 결정 판정표 | 돈셈표 · 50대 돈 아끼는 계산노트</title>
+<meta name="color-scheme" content="only light">
+<title>국민연금 반납·추납 한 장 결정 판정표 | 돈셈표</title>
 <meta name="description" content="반납·추납 얼마를 내고 한 달에 얼마 더 받아 몇 살부터 이득인지 한 장으로 판정하는 국민연금 판정표. 폰 계산기·엑셀 4시트·9쪽 안내판(1355 질문 13문항)·사용법 4종 구성, 개별 14,900원 · 2개 묶음 27,000원 · 3개 묶음 39,000원.">
 <style>
 :root{
+  color-scheme:only light;
   --navy:#14213D;--navy-2:#1D3158;--navy-3:#27406F;
   --gold:#C99A2E;--gold-2:#E3BF6B;--gold-bg:#FBF3DF;--gold-line:#E6CE93;
   --cream:#F8F5EE;--paper:#FFFFFF;--ink:#1B2233;--muted:#5A6378;
@@ -300,8 +302,8 @@ ul,ol{margin:0;padding:0;}
 /* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) ══ */
 .gnav{position:sticky;top:0;z-index:100;background:var(--navy,#14213D);border-bottom:2px solid var(--gold,#C99A2E);box-shadow:0 2px 12px rgba(20,33,61,.28);}
 .gnav-in{max-width:720px;margin:0 auto;display:flex;align-items:stretch;gap:6px;padding:8px 10px;}
-.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.6);background:rgba(255,255,255,.08);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;}
-.gnav-btn.is-on{background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);}
+.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.9);background:rgba(255,255,255,.13);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;}
+.gnav-btn.is-on{background:var(--gold-2,#F7DA8B);border-color:#FFF3D0;color:var(--navy,#14213D);box-shadow:0 0 0 2px rgba(227,191,107,.45);}
 .gnav-btn:active{transform:scale(.98);}
 .gnav-search{flex:0 0 auto;background:transparent;border:1.5px solid var(--gold-2,#F7DA8B);color:#FFFFFF;padding:0 11px;}
 .gnav-search:hover{border-color:#FFFFFF;}
@@ -326,8 +328,8 @@ ul,ol{margin:0;padding:0;}
   <div class="gnav-in">
     <a class="gnav-btn" data-nav="all" href="./bundle.html">전체 상품</a>
     <a class="gnav-btn" data-nav="starter" href="./starter-salary-2027.html">입문 3,900원</a>
-    <a class="gnav-btn" data-nav="pricing" href="#pricing">가격표</a>
     <a class="gnav-btn" data-nav="howto" href="./bundle.html#howto">구매법</a>
+    <a class="gnav-btn" data-nav="pricing" href="#pricing">가격표</a>
     <a class="gnav-btn gnav-search" data-nav="search" href="./bundle.html#search" aria-label="검색창으로 이동">🔍 검색</a>
   </div>
 </nav>
@@ -337,7 +339,7 @@ ul,ol{margin:0;padding:0;}
 <!-- 1. 헤더 훅 + 개별 14,900원 + 핵심 가치 1줄 -->
 <header class="hero">
   <div class="hero-top">
-    <span class="brand">돈셈표 · 50대 돈 아끼는 계산노트</span>
+    <span class="brand">돈셈표</span>
     <span class="chip">유료 판정판 · 2호 국민연금</span>
   </div>
   <p class="kicker">국민연금 반납·추납 한 장 결정 판정표 <b>PRO v1.0</b></p>
@@ -411,7 +413,7 @@ ul,ol{margin:0;padding:0;}
       </div>
       <h3>켜는 법부터 막히지 않게 — 4단계 그림 안내</h3>
       <ol class="mini-steps">
-        <li><b>1단계</b> 받은 파일 중 <code>1_폰계산기</code>를 누르고 <strong>Chrome(크롬) · 삼성 인터넷 · 사파리 등 일반 인터넷 브라우저로 열기</strong>를 고릅니다. 안드로이드·아이폰 모두 가능하며, 카카오톡·문자 안 미리보기 창만 피해 일반 브라우저로 열면 됩니다. ‘어떤 앱으로 열까요?’ 창이 뜨면 크롬·삼성 인터넷·사파리를 고르세요.</li>
+        <li><b>1단계</b> 받은 파일 중 <code>1_폰계산기</code>를 누르고 <strong>Chrome(크롬) · 삼성 인터넷 · 사파리 등 일반 인터넷 브라우저로 엽니다.</strong> 안드로이드·아이폰 모두 가능하며, 카카오톡·문자 안 미리보기 창만 피해 일반 브라우저로 열면 됩니다. ‘어떤 앱으로 열까요?’ 창이 뜨면 크롬·삼성 인터넷·사파리를 고르세요.</li>
         <li><b>2단계</b> <code>2_엑셀</code>은 엑셀 앱이 없으면 폰에서 안 열려요. 폰에서는 <code>1_폰계산기</code>를 먼저 여세요! (PC에서 쓸 때만 <code>2_엑셀</code>)</li>
         <li><b>3단계</b> <code>3_안내판.pdf</code>는 국민연금공단(1355)에 전화할 때 그대로 읽어 묻는 설명서예요.</li>
         <li><b>4단계</b> 결과 보관 — 폰 <strong>전원 버튼 + 볼륨 아래 버튼</strong>을 동시에 꾹 눌러 화면 캡처, 또는 인쇄 → ‘PDF로 저장’.</li>
@@ -926,13 +928,13 @@ ul,ol{margin:0;padding:0;}
     </ul>
   </div>
   <p class="blog-link"><a href="https://blog.naver.com/sosadman" target="_blank" rel="noopener">돈셈표 블로그(sosadman)에서 최신 안내·후속 글 보기 →</a></p>
-  <p class="foot-note">돈셈표 · 50대 돈 아끼는 계산노트 · 국민연금 반납·추납 한 장 결정 판정표 상세 안내<br>이 상세 설명 페이지는 로그인·결제 없이 누구나 볼 수 있는 공개 안내 페이지입니다.</p>
+  <p class="foot-note">돈셈표 · 국민연금 반납·추납 한 장 결정 판정표 상세 안내<br>이 상세 설명 페이지는 로그인·결제 없이 누구나 볼 수 있는 공개 안내 페이지입니다.</p>
 </footer>
 
 </div>
 
 <script>
-/* ══ 상단 고정 바 활성 표시: 가격표(#pricing) 클릭·스크롤 시 가격표만 is-on (2027-01-01) ══ */
+/* ══ 상단 고정 바 활성 표시: 가격표(#pricing) 클릭·스크롤 시 가격표만 is-on (2027-01-01, 가격표 구간은 끝까지 유지) ══ */
 (function(){
   var gnav = document.getElementById('gnav');
   if (!gnav) return;
@@ -950,9 +952,11 @@ ul,ol{margin:0;padding:0;}
     });
   }
   function update(){
+    /* 2027-01-01: 가격표(#pricing) 구간에 들어서면 페이지 끝까지 가격표만 is-on.
+       (기존에는 제목이 상단 바 밴드를 벗어나면 꺼져서 스크롤 중 표시가 사라졌음) */
     var gh = gnav.getBoundingClientRect().height || 0;
     var t = pricing.getBoundingClientRect().top;
-    var on = t >= -1 && t <= gh + 24;
+    var on = t <= gh + 24;
     if (lock){
       if (!on) return;
       lock = false; clearTimeout(lockTimer);
