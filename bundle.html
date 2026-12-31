@@ -402,7 +402,10 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 .gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.6);background:rgba(255,255,255,.08);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;}
 .gnav-btn.is-on{background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);}
 .gnav-btn:active{transform:scale(.98);}
-.gnav-search{flex:0 0 auto;background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);padding:0 11px;}
+.gnav-search{flex:0 0 auto;background:transparent;border:1.5px solid var(--gold-2,#F7DA8B);color:#FFFFFF;padding:0 11px;}
+.gnav-search:hover{border-color:#FFFFFF;}
+.gnav-search.is-on,.gnav-search:focus-visible{background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);}
+.gnav-search:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;}
 @media (max-width:389px){
   .gnav-in{gap:5px;padding:8px 8px;}
   .gnav-btn{font-size:12.5px;letter-spacing:-0.04em;padding:0 3px;}
@@ -479,11 +482,11 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 <body>
 <nav class="gnav" id="gnav" aria-label="빠른 바로가기">
   <div class="gnav-in">
-    <a class="gnav-btn is-on" id="navAll" href="#catalog" aria-current="page">전체 상품</a>
-    <a class="gnav-btn" href="./starter-salary-2027.html">입문 3,900원</a>
-    <a class="gnav-btn" href="#pricing">가격표</a>
-    <a class="gnav-btn" href="#howto">구매법</a>
-    <a class="gnav-btn gnav-search" id="navSearch" href="#search" aria-label="검색창으로 이동">🔍 검색</a>
+    <a class="gnav-btn is-on" id="navAll" data-nav="all" href="#catalog" aria-current="page">전체 상품</a>
+    <a class="gnav-btn" data-nav="starter" href="./starter-salary-2027.html">입문 3,900원</a>
+    <a class="gnav-btn" data-nav="pricing" href="#pricing">가격표</a>
+    <a class="gnav-btn" data-nav="howto" href="#howto">구매법</a>
+    <a class="gnav-btn gnav-search" id="navSearch" data-nav="search" href="#search" aria-label="검색창으로 이동">🔍 검색</a>
   </div>
 </nav>
 <div class="page">
@@ -748,7 +751,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
           <div class="ftags"><i class="tag t-phone">폰</i><i class="tag t-gold">여는 법 그림 안내</i></div>
         </div>
       </div>
-      <p>켜는 법부터 막히지 않게 4단계 그림 안내 — 폰에서 <b>Chrome(크롬) / 브라우저로 열기</b>, 결과 저장은 전원 버튼 + 볼륨 아래 버튼 캡처.</p>
+      <p>켜는 법부터 막히지 않게 4단계 그림 안내 — 폰에서 <b>Chrome(크롬) · 삼성 인터넷 · 사파리 등 일반 인터넷 브라우저로 열기</b>(안드로이드·아이폰 모두 가능, 카카오톡·문자 안 미리보기 창만 피하기), 결과 저장은 전원 버튼 + 볼륨 아래 버튼 캡처.</p>
     </li>
     <li class="part">
       <div class="part-head">
@@ -937,7 +940,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   </div>
   <div class="faq">
     <h3><span class="q">Q</span> 폰에서도 열리나요? 엑셀 없어도 되나요?</h3>
-    <p>네. 모든 상품에 1_폰계산기.html이 들어 있어 폰 브라우저(Chrome·삼성 인터넷 등)로 앱·인터넷·로그인 없이 바로 계산됩니다. 2_엑셀.xlsx는 PC용입니다. 0_먼저읽어보세요_사용법.html에 여는 순서를 그림으로 정리했습니다.</p>
+    <p>네. 모든 상품에 1_폰계산기.html이 들어 있어 폰 브라우저(Chrome(크롬)·삼성 인터넷·사파리 등 일반 인터넷 브라우저)로 앱·인터넷·로그인 없이 바로 계산됩니다. 안드로이드·아이폰 모두 가능하며, 카카오톡·문자 안 미리보기 창만 피해 일반 브라우저로 열면 됩니다. 2_엑셀.xlsx는 PC용입니다. 0_먼저읽어보세요_사용법.html에 여는 순서를 그림으로 정리했습니다.</p>
   </div>
   <div class="faq">
     <h3><span class="q">Q</span> 개인정보를 넣어야 하나요? 환불 규정은?</h3>
@@ -1182,6 +1185,65 @@ document.querySelectorAll('.chip-q').forEach(chip => {
   });
 });
 
+/* ══ 상단 고정 바 활성 표시: 클릭·스크롤 위치에 따라 한 버튼만 is-on (2027-01-01) ══ */
+const gnavEl = $('gnav');
+const gnavBtns = gnavEl ? Array.from(gnavEl.querySelectorAll('.gnav-btn')) : [];
+const navAllBtn = $('navAll');
+const navSearchBtn = $('navSearch');
+const navPricingBtn = gnavEl ? gnavEl.querySelector('.gnav-btn[data-nav="pricing"]') : null;
+const navHowtoBtn = gnavEl ? gnavEl.querySelector('.gnav-btn[data-nav="howto"]') : null;
+const secCatalog = $('catalog'), secPricing = $('pricing'), secHowto = $('howto');
+let gnavLock = null, gnavLockTimer = 0, searchMode = false;
+
+function gnavPaint(btn){
+  gnavBtns.forEach(b => b.classList.toggle('is-on', b === btn));
+}
+function gnavLine(){
+  const gh = gnavEl ? gnavEl.getBoundingClientRect().height : 0;
+  return gh + 24;
+}
+function gnavByScroll(){
+  const line = gnavLine();
+  if (secPricing && secPricing.getBoundingClientRect().top <= line) return navPricingBtn;
+  if (secHowto && secHowto.getBoundingClientRect().top <= line) return navHowtoBtn;
+  return navAllBtn;
+}
+function gnavSection(btn){
+  if (btn === navAllBtn) return secCatalog;
+  if (btn === navPricingBtn) return secPricing;
+  if (btn === navHowtoBtn) return secHowto;
+  return null;
+}
+function gnavSpy(){
+  if (gnavLock){
+    const sec = gnavSection(gnavLock);
+    const t = sec ? sec.getBoundingClientRect().top : 0;
+    if (sec && !(t >= -1 && t <= gnavLine())) return;
+    gnavLock = null;
+    clearTimeout(gnavLockTimer);
+  }
+  if (searchMode){
+    const box = $('search') || inputEl;
+    const r = box.getBoundingClientRect();
+    const gh = gnavEl ? gnavEl.getBoundingClientRect().height : 0;
+    if (document.activeElement === inputEl && r.top >= gh - 8 && r.top <= gh + 200) return;
+    searchMode = false;
+  }
+  gnavPaint(gnavByScroll());
+}
+function gnavLockTo(btn){
+  if (!btn) return;
+  searchMode = false;
+  gnavLock = btn;
+  clearTimeout(gnavLockTimer);
+  gnavLockTimer = setTimeout(() => { gnavLock = null; gnavSpy(); }, 1600);
+  gnavPaint(btn);
+}
+if (navPricingBtn) navPricingBtn.addEventListener('click', () => gnavLockTo(navPricingBtn));
+if (navHowtoBtn) navHowtoBtn.addEventListener('click', () => gnavLockTo(navHowtoBtn));
+window.addEventListener('scroll', gnavSpy, {passive: true});
+window.addEventListener('resize', gnavSpy);
+
 /* 상단 고정 바: 🔍 검색 버튼 → 검색창이 고정 바 바로 아래로 오게 스크롤 + #q 포커스(기존 검색어는 전체 선택) */
 function jumpToSearch(){
   const box = $('search') || inputEl;
@@ -1192,6 +1254,10 @@ function jumpToSearch(){
   catch (e) { window.scrollTo(0, y); }
   try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
   if (inputEl.value){ try { inputEl.select(); } catch (e) {} }
+  gnavLock = null;
+  clearTimeout(gnavLockTimer);
+  searchMode = true;
+  gnavPaint(navSearchBtn);
 }
 
 $('navSearch').addEventListener('click', e => { e.preventDefault(); jumpToSearch(); });
@@ -1200,15 +1266,23 @@ $('navAll').addEventListener('click', () => {
   inputEl.value = '';
   state.tab = 'all';
   render();
+  gnavLockTo(navAllBtn);
 });
 
 function handleSearchHash(){
   if (location.hash === '#search') jumpToSearch();
 }
+function gnavApplyHash(){
+  if (location.hash === '#pricing' && navPricingBtn) gnavLockTo(navPricingBtn);
+  else if (location.hash === '#howto' && navHowtoBtn) gnavLockTo(navHowtoBtn);
+  else if (location.hash === '#catalog') gnavLockTo(navAllBtn);
+}
 handleSearchHash();
-window.addEventListener('load', handleSearchHash);
-window.addEventListener('hashchange', handleSearchHash);
+gnavApplyHash();
+window.addEventListener('load', function(){ handleSearchHash(); gnavSpy(); });
+window.addEventListener('hashchange', function(){ handleSearchHash(); gnavApplyHash(); gnavSpy(); });
 
+gnavSpy();
 render();
 </script>
 </body>
