@@ -36,6 +36,21 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
 .hero p{margin:0;font-size:14px;line-height:1.5;color:#DCE4F0;}
 .badge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:rgba(200,155,60,0.22);border:1px solid rgba(238,197,102,0.55);color:#F7DA8B;font-size:12px;font-weight:700;}
 
+/* 입문형 3,900원 카드 */
+.starter{margin-top:14px;}
+.starter-title{margin:0 0 10px;font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
+.sbtn{display:block;background:linear-gradient(135deg,#FBF3DF 0%,#F7EDD4 100%);border:2px solid var(--gold);border-radius:16px;padding:14px 15px;text-decoration:none;color:var(--text);box-shadow:0 4px 14px rgba(200,155,60,0.18);}
+.sbtn:active{transform:scale(0.99);}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.s-pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--navy);color:#F7DA8B;font-size:13px;font-weight:800;}
+.s-price{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-0.02em;}
+.s-name{display:block;font-size:18.5px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.32;}
+.s-line{display:block;margin-top:6px;font-size:13.5px;line-height:1.5;color:#5A4A28;font-weight:600;}
+.s-line b{color:#5A400D;font-weight:800;}
+.s-go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:12px;border-radius:12px;background:var(--navy);color:#F7DA8B;font-size:15px;font-weight:800;}
+.price-note{margin:4px 0 0;padding:0 2px;font-size:13px;line-height:1.55;color:var(--muted);font-weight:600;}
+.price-note b{color:var(--navy);font-weight:800;}
+
 /* 내 상황 바로 고르기 */
 .quick{margin-top:14px;}
 .quick-title{margin:0 0 10px;font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
@@ -131,6 +146,17 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
     <span class="badge">돈셈표 · 50대 돈 아끼는 계산노트 · 무료 맛보기</span>
   </div>
 
+  <div class="starter">
+    <h2 class="starter-title">처음이면 입문형 3,900원부터</h2>
+    <a class="sbtn" href="./starter-salary-2027.html">
+      <span class="s-top"><span class="s-pill">입문형</span><span class="s-price">3,900원</span></span>
+      <span class="s-name">2027년 월급에서 더 빠지는 4대보험 한 장 판정표</span>
+      <span class="s-line">월급 400만 원이면 2026년보다 <b>매달 +14,330원 · 1년 +171,960원</b></span>
+      <span class="s-line">PDF 1장 + 오프라인 단일 HTML 계산기 · 상품 파일 외부 연결 0</span>
+      <span class="s-go">자세히 보기 →</span>
+    </a>
+  </div>
+
   <div class="quick">
     <h2 class="quick-title">내 상황 바로 고르기</h2>
     <a class="qbtn" href="#calc">
@@ -165,6 +191,8 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
       </span>
       <span class="qgo">→</span>
     </a>
+
+    <p class="price-note">정식판 1호 주담대 · 2호 국민연금 · 3호 건강보험료는 <b>개별 14,900원</b> (2개 묶음 27,000원 · 3개 묶음 39,000원).</p>
 
     <details class="about">
       <summary>이 계산기가 뭐하는 건가요?</summary>
