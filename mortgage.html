@@ -302,25 +302,41 @@ ul,ol{margin:0;padding:0;}
 .prep-bar{background:var(--gold-bg);color:#5A430E;border-bottom:1.5px solid var(--gold-line);padding:11px 16px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.55;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:anywhere;}
 .prep-bar b{color:var(--navy);font-weight:800;}
 
-/* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) ══ */
+/* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) · 무료 계산기·터치 강조 (2027-01-02) ══ */
 .gnav{position:sticky;top:0;z-index:100;background:var(--navy,#14213D);border-bottom:2px solid var(--gold,#C99A2E);box-shadow:0 2px 12px rgba(20,33,61,.28);}
 .gnav-in{max-width:720px;margin:0 auto;display:flex;align-items:stretch;gap:6px;padding:8px 10px;}
-.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.9);background:rgba(255,255,255,.13);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;}
+.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.9);background:rgba(255,255,255,.13);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease,box-shadow .12s ease,transform .08s ease;}
 .gnav-btn.is-on{background:var(--gold-2,#F7DA8B);border-color:#FFF3D0;color:var(--navy,#14213D);box-shadow:0 0 0 2px rgba(227,191,107,.45);}
-.gnav-btn:active{transform:scale(.98);}
 .gnav-search{flex:0 0 auto;background:transparent;border:1.5px solid var(--gold-2,#F7DA8B);color:#FFFFFF;padding:0 11px;}
-.gnav-search:hover{border-color:#FFFFFF;}
 .gnav-search.is-on,.gnav-search:focus-visible{background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);}
 .gnav-search:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;}
-@media (max-width:389px){
-  .gnav-in{gap:5px;padding:8px 8px;}
-  .gnav-btn{font-size:12.5px;letter-spacing:-0.04em;padding:0 3px;}
-  .gnav-search{padding:0 8px;}
-}
-@media (max-width:339px){
-  .gnav-in{gap:4px;padding:7px 6px;}
-  .gnav-btn{font-size:11.5px;letter-spacing:-0.045em;padding:0 2px;}
+/* 터치·클릭·hover 순간 갈색/골드톤 강조 (2027-01-02) */
+.gnav-btn:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;}
+.gnav-btn:active,.gnav-btn.is-active{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.8);transform:scale(.97);}
+/* 맨 앞 [무료 계산기] 버튼: 금테 강조, 터치/클릭/hover 시 진한 갈색 + 흰 글자 */
+.gnav-free{background:rgba(154,107,47,.38);border:2px solid var(--gold-2,#F7DA8B);color:#FFFFFF;font-weight:900;letter-spacing:-0.045em;}
+.gnav-free:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.55);}
+.gnav-free:active,.gnav-free.is-active{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2.5px rgba(247,218,139,.85);transform:scale(.96);}
+.gnav-free:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;}
+/* index.html: [무료 계산기] 기본 활성 표시 (갈색·골드) */
+.gnav-free.is-on{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.75);}
+.gnav-free.is-on:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.55);}
+.gnav-free.is-on:active,.gnav-free.is-on.is-active{background:#6E441E;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2.5px rgba(247,218,139,.9);transform:scale(.96);}
+@media (max-width:520px){
+  .gnav-in{gap:4px;padding:7px 7px;}
+  .gnav-btn{font-size:13px;letter-spacing:-0.05em;padding:0 3px;min-height:44px;}
   .gnav-search{padding:0 6px;}
+  .gnav-free{letter-spacing:-0.055em;}
+}
+@media (max-width:374px){
+  .gnav-in{gap:3px;padding:6px 5px;}
+  .gnav-btn{font-size:12px;letter-spacing:-0.055em;padding:0 2px;}
+  .gnav-search{padding:0 5px;}
+}
+@media (max-width:330px){
+  .gnav-in{gap:2px;padding:6px 4px;}
+  .gnav-btn{font-size:10.8px;letter-spacing:-0.055em;padding:0 1px;}
+  .gnav-search{padding:0 4px;}
 }
 /* 고정 바(.gnav, 높이 60~62px)에 앵커 제목이 가리지 않도록 넉넉히 */
 [id]{scroll-margin-top:76px;}
@@ -329,6 +345,7 @@ ul,ol{margin:0;padding:0;}
 <body>
 <nav class="gnav" id="gnav" aria-label="빠른 바로가기">
   <div class="gnav-in">
+    <a class="gnav-btn gnav-free" data-nav="free" href="./index.html#free">무료 계산기</a>
     <a class="gnav-btn" data-nav="all" href="./bundle.html">전체 상품</a>
     <a class="gnav-btn" data-nav="starter" href="./starter-salary-2027.html">입문 3,900원</a>
     <a class="gnav-btn" data-nav="howto" href="./bundle.html#howto">구매법</a>
@@ -343,7 +360,7 @@ ul,ol{margin:0;padding:0;}
 <header class="hero">
   <div class="hero-top">
     <span class="brand">돈셈표</span>
-    <span class="chip">유료 판정판 · 1호 주담대</span>
+    <span class="chip">유료 판정판 · 주담대</span>
   </div>
   <p class="kicker">주담대 대환·중도상환 손익 판정판 <b>PRO v1.1</b></p>
   <h1>주담대 갈아타기,<br><em>수수료까지 빼고</em> 본전 몇 개월?<br>한눈에 비교</h1>
@@ -753,13 +770,13 @@ ul,ol{margin:0;padding:0;}
       <h2>패키지 가격표 — 정직한 가격 3가지</h2>
     </div>
   </div>
-  <p class="sec-lead">지금 보시는 상품은 <b>1호 주담대 대환·중도상환 손익 판정판</b>입니다. 1호 주담대 · 2호 국민연금 · 3호 건강보험료 모두 같은 방식(폰 계산기 · 엑셀 4시트 · 9쪽 안내판 · 사용법)으로 만든 판정판입니다. 필요한 만큼만 고르세요. <b>할인은 개별가 14,900원을 그대로 더한 금액에서 뺀 실제 차액</b>만 적었습니다.</p>
+  <p class="sec-lead">지금 보시는 상품은 <b>주담대 대환·중도상환 손익 판정판</b>입니다. 주담대 · 국민연금 · 건강보험료 모두 같은 방식(폰 계산기 · 엑셀 4시트 · 9쪽 안내판 · 사용법)으로 만든 판정판입니다. 필요한 만큼만 고르세요. <b>할인은 개별가 14,900원을 그대로 더한 금액에서 뺀 실제 차액</b>만 적었습니다.</p>
 
   <div class="price-grid">
     <div class="pr-card">
       <span class="pr-tag">개별 1개</span>
       <h3>14,900원</h3>
-      <p class="pr-who">1호 주담대 · 2호 국민연금 · 3호 건강보험료 중 <b>1개 선택</b></p>
+      <p class="pr-who">주담대 · 국민연금 · 건강보험료 중 <b>1개 선택</b></p>
       <p class="pr-orig">정가 14,900원 · 할인 없음</p>
     </div>
     <div class="pr-card pr-deal">
@@ -771,7 +788,7 @@ ul,ol{margin:0;padding:0;}
     <div class="pr-card pr-deal">
       <span class="pr-tag">3개 묶음 · 5,700원 할인</span>
       <h3>39,000원</h3>
-      <p class="pr-who"><b>1호 + 2호 + 3호 전체</b> · 파일 4개 × 3세트</p>
+      <p class="pr-who"><b>주담대 + 국민연금 + 건강보험료 전체</b> · 파일 4개 × 3세트</p>
       <p class="pr-orig">개별가 합계 44,700원 · 할인율 12.8% · 1개당 13,000원</p>
     </div>
   </div>
@@ -822,7 +839,7 @@ ul,ol{margin:0;padding:0;}
     <ol class="pr-list">
       <li><span class="pr-no">1</span><div><b>폰으로 바로 쓰는 오프라인 HTML 포함 4종 구성</b><p>사용법 HTML · 폰 계산기 HTML · 엑셀 4시트 · 9쪽 A4 안내판. 폰 계산기는 앱·인터넷·로그인 없이 브라우저에서 바로 열립니다.</p></div></li>
       <li><span class="pr-no">2</span><div><b>한글 금액 표시 · 3줄 쉬운 해설</b><p>숫자를 넣으면 ‘이천만 원’처럼 한글 금액을 함께 보여 주고, 어려운 결과는 3줄 해설로 풀어 씁니다.</p></div></li>
-      <li><span class="pr-no">3</span><div><b>전화 질문 체크리스트</b><p>1호는 은행 전화 질문 4개, 2호는 국민연금공단 1355 질문 13문항, 3호는 국민건강보험공단 1577-1000 질문 14문항이 안내판에 들어 있습니다.</p></div></li>
+      <li><span class="pr-no">3</span><div><b>전화 질문 체크리스트</b><p>주담대는 은행 전화 질문 4개, 국민연금은 국민연금공단 1355 질문 13문항, 건강보험료는 국민건강보험공단 1577-1000 질문 14문항이 안내판에 들어 있습니다.</p></div></li>
       <li><span class="pr-no">4</span><div><b>50대 초보 눈높이 동선</b><p>① 입력 → ② 결과 보기 ↓ 버튼 → ③ 한 장 판정. 번호 순서대로 누르면 됩니다.</p></div></li>
     </ol>
   </div>
@@ -940,6 +957,24 @@ ul,ol{margin:0;padding:0;}
   });
   if (location.hash === '#pricing') paint(true); else update();
   window.addEventListener('load', update);
+})();
+</script>
+<script>
+/* ══ 상단 바 터치·클릭 순간 갈색/골드 강조 (2027-01-02) ══ */
+(function(){
+  var btns = document.querySelectorAll('.gnav-btn');
+  Array.prototype.forEach.call(btns, function(b){
+    var timer = 0;
+    function on(){ b.classList.add('is-active'); clearTimeout(timer); }
+    function off(delay){ clearTimeout(timer); timer = setTimeout(function(){ b.classList.remove('is-active'); }, delay || 0); }
+    b.addEventListener('touchstart', function(){ on(); }, {passive:true});
+    b.addEventListener('touchend', function(){ off(420); }, {passive:true});
+    b.addEventListener('touchcancel', function(){ b.classList.remove('is-active'); }, {passive:true});
+    b.addEventListener('mousedown', function(){ on(); });
+    b.addEventListener('mouseup', function(){ off(360); });
+    b.addEventListener('mouseleave', function(){ b.classList.remove('is-active'); });
+    b.addEventListener('click', function(){ on(); off(420); });
+  });
 })();
 </script>
 </body>

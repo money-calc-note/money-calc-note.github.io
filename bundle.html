@@ -7,8 +7,8 @@
 <title>전체 상품 카탈로그 | 돈셈표</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="전체 상품 카탈로그 | 돈셈표">
-<meta property="og:description" content="돈셈표 전체 상품 카탈로그 — 입문형 3,900원 · 1호 주담대 · 2호 국민연금 · 3호 건강보험료.">
-<meta name="description" content="돈셈표 전체 상품 카탈로그 — 상단 고정 바로가기 바, 실시간 검색(유사단어 지원), 분야별 필터 탭, 상품 카드 4종(입문형 3,900원 · 1호 주담대 · 2호 국민연금 · 3호 건강보험료). 개별 1개 14,900원 · 2개 묶음 27,000원 · 3개 묶음 39,000원, 실제 개별가 기준 정직한 할인 비교표와 FAQ를 담았습니다.">
+<meta property="og:description" content="돈셈표 전체 상품 카탈로그 — 입문형 3,900원 · 주담대 · 국민연금 · 건강보험료.">
+<meta name="description" content="돈셈표 전체 상품 카탈로그 — 상단 고정 바로가기 바, 실시간 검색(유사단어 지원), 분야별 필터 탭, 상품 카드 4종(입문형 3,900원 · 주담대 · 국민연금 · 건강보험료). 개별 1개 14,900원 · 2개 묶음 27,000원 · 3개 묶음 39,000원, 실제 개별가 기준 정직한 할인 비교표와 FAQ를 담았습니다.">
 <style>
 :root{
   color-scheme:only light;
@@ -401,25 +401,41 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   .diff-c{font-size:10.5px;}
 }
 
-/* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) ══ */
+/* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) · 무료 계산기·터치 강조 (2027-01-02) ══ */
 .gnav{position:sticky;top:0;z-index:100;background:var(--navy,#14213D);border-bottom:2px solid var(--gold,#C99A2E);box-shadow:0 2px 12px rgba(20,33,61,.28);}
 .gnav-in{max-width:720px;margin:0 auto;display:flex;align-items:stretch;gap:6px;padding:8px 10px;}
-.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.9);background:rgba(255,255,255,.13);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;}
+.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.9);background:rgba(255,255,255,.13);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease,box-shadow .12s ease,transform .08s ease;}
 .gnav-btn.is-on{background:var(--gold-2,#F7DA8B);border-color:#FFF3D0;color:var(--navy,#14213D);box-shadow:0 0 0 2px rgba(227,191,107,.45);}
-.gnav-btn:active{transform:scale(.98);}
 .gnav-search{flex:0 0 auto;background:transparent;border:1.5px solid var(--gold-2,#F7DA8B);color:#FFFFFF;padding:0 11px;}
-.gnav-search:hover{border-color:#FFFFFF;}
 .gnav-search.is-on,.gnav-search:focus-visible{background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);}
 .gnav-search:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;}
-@media (max-width:389px){
-  .gnav-in{gap:5px;padding:8px 8px;}
-  .gnav-btn{font-size:12.5px;letter-spacing:-0.04em;padding:0 3px;}
-  .gnav-search{padding:0 8px;}
-}
-@media (max-width:339px){
-  .gnav-in{gap:4px;padding:7px 6px;}
-  .gnav-btn{font-size:11.5px;letter-spacing:-0.045em;padding:0 2px;}
+/* 터치·클릭·hover 순간 갈색/골드톤 강조 (2027-01-02) */
+.gnav-btn:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;}
+.gnav-btn:active,.gnav-btn.is-active{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.8);transform:scale(.97);}
+/* 맨 앞 [무료 계산기] 버튼: 금테 강조, 터치/클릭/hover 시 진한 갈색 + 흰 글자 */
+.gnav-free{background:rgba(154,107,47,.38);border:2px solid var(--gold-2,#F7DA8B);color:#FFFFFF;font-weight:900;letter-spacing:-0.045em;}
+.gnav-free:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.55);}
+.gnav-free:active,.gnav-free.is-active{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2.5px rgba(247,218,139,.85);transform:scale(.96);}
+.gnav-free:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;}
+/* index.html: [무료 계산기] 기본 활성 표시 (갈색·골드) */
+.gnav-free.is-on{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.75);}
+.gnav-free.is-on:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.55);}
+.gnav-free.is-on:active,.gnav-free.is-on.is-active{background:#6E441E;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2.5px rgba(247,218,139,.9);transform:scale(.96);}
+@media (max-width:520px){
+  .gnav-in{gap:4px;padding:7px 7px;}
+  .gnav-btn{font-size:13px;letter-spacing:-0.05em;padding:0 3px;min-height:44px;}
   .gnav-search{padding:0 6px;}
+  .gnav-free{letter-spacing:-0.055em;}
+}
+@media (max-width:374px){
+  .gnav-in{gap:3px;padding:6px 5px;}
+  .gnav-btn{font-size:12px;letter-spacing:-0.055em;padding:0 2px;}
+  .gnav-search{padding:0 5px;}
+}
+@media (max-width:330px){
+  .gnav-in{gap:2px;padding:6px 4px;}
+  .gnav-btn{font-size:10.8px;letter-spacing:-0.055em;padding:0 1px;}
+  .gnav-search{padding:0 4px;}
 }
 /* 고정 바(.gnav, 높이 60~62px)에 앵커 제목이 가리지 않도록 넉넉히 */
 [id]{scroll-margin-top:76px;}
@@ -487,6 +503,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 <body>
 <nav class="gnav" id="gnav" aria-label="빠른 바로가기">
   <div class="gnav-in">
+    <a class="gnav-btn gnav-free" data-nav="free" href="./index.html#free">무료 계산기</a>
     <a class="gnav-btn is-on" id="navAll" data-nav="all" href="#catalog" aria-current="page">전체 상품</a>
     <a class="gnav-btn" data-nav="starter" href="./starter-salary-2027.html">입문 3,900원</a>
     <a class="gnav-btn" data-nav="howto" href="#howto">구매법</a>
@@ -624,7 +641,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   <div class="qp-steps" id="howto">
     <h2 class="qp-title">구매는 딱 3단계</h2>
     <ol>
-      <li><span class="no">1</span><span><b>메일·댓글로 문의</b><small><b>kunwon73@gmail.com</b>으로 상품 이름(1호·2호·3호)을 적어 보내 주세요.</small></span></li>
+      <li><span class="no">1</span><span><b>메일·댓글로 문의</b><small><b>kunwon73@gmail.com</b>으로 상품 이름(주담대·국민연금·건강보험료)을 적어 보내 주세요.</small></span></li>
       <li><span class="no">2</span><span><b>입금</b><small>안내 받은 계좌로 입금하면 끝.</small></span></li>
       <li><span class="no">3</span><span><b>24시간 내 발송</b><small>입금 확인 후 개별 파일로 보내드립니다. 메일에 1회용 번호도 함께 적어 보냅니다. 발송 전에는 전액 환불.</small></span></li>
     </ol>
@@ -635,9 +652,9 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 <header class="hero">
   <div class="hero-top">
     <span class="brand">돈셈표</span>
-    <span class="chip">통합 안내 · 1·2·3호 비교</span>
+    <span class="chip">통합 안내 · 3종 비교</span>
   </div>
-  <p class="kicker">1호 주담대 · 2호 국민연금 · 3호 건강보험료 <b>한 장 결정 판정판 3종</b></p>
+  <p class="kicker">주담대 · 국민연금 · 건강보험료 <b>한 장 결정 판정판 3종</b></p>
   <h1>세 가지 판정판,<br><em>한눈에 비교하고</em><br>필요한 만큼만 고르세요</h1>
   <p class="lead">세 가지 결정을 <b>같은 방식으로 만든 오프라인 판정판 3종</b>입니다. <b>50대 초보도 막히지 않고 한눈에 비교!</b></p>
   <div class="price-box">
@@ -673,7 +690,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 
   <div class="prod-grid">
     <article class="prod" id="prod-01">
-      <div class="prod-top"><span class="prod-no">1호 주담대</span><span class="prod-ver">PRO v1.1</span></div>
+      <div class="prod-top"><span class="prod-no">주담대</span><span class="prod-ver">PRO v1.1</span></div>
       <h3>주담대 대환·중도상환 손익 판정판</h3>
       <p class="one">주담대 갈아타기, 수수료까지 빼고 본전 몇 개월? 한눈에 비교</p>
       <p>금리를 낮춰 아끼는 이자에서 중도상환수수료·부대비용을 먼저 빼고, <b>본전 개월</b>과 <b>먼저 할 일 1·2·3순위</b>를 한 장으로 판정합니다.</p>
@@ -690,11 +707,11 @@ details.hero-more .hero-chips{margin:0 0 8px;}
         <li><b>3_안내판.pdf</b> — 9쪽 A4, 은행 전화 질문 4개</li>
       </ul>
       <p class="fine">무료 맛보기: 주담대 갈아타기 맛보기 계산기</p>
-      <a class="go" href="./mortgage.html">1호 주담대 상세 페이지 보기 →</a>
+      <a class="go" href="./mortgage.html">주담대 상세 페이지 보기 →</a>
     </article>
 
     <article class="prod" id="prod-02">
-      <div class="prod-top"><span class="prod-no">2호 국민연금</span><span class="prod-ver">PRO v1.1</span></div>
+      <div class="prod-top"><span class="prod-no">국민연금</span><span class="prod-ver">PRO v1.1</span></div>
       <h3>국민연금 반납·추납 한 장 결정 판정표</h3>
       <p class="one">국민연금 반납·추납, 얼마 내고 한 달에 얼마 더 받고 몇 살부터 이득인지 한눈에 비교</p>
       <p><b>반납 = 예전에 돌려받은 돈 다시 넣기 · 추납 = 못 낸 기간 채우기.</b> 반납 / 추납 / 둘 다 안 함 <b>3열 비교</b>와 공단 안내값 입력을 한 장으로 판정합니다.</p>
@@ -711,11 +728,11 @@ details.hero-more .hero-chips{margin:0 0 8px;}
         <li><b>3_안내판.pdf</b> — 9쪽 A4, 국민연금공단 1355 질문 13문항</li>
       </ul>
       <p class="fine">무료 맛보기: 국민연금 반납·추납 맛보기 계산기</p>
-      <a class="go" href="./pension.html">2호 국민연금 상세 페이지 보기 →</a>
+      <a class="go" href="./pension.html">국민연금 상세 페이지 보기 →</a>
     </article>
 
     <article class="prod" id="prod-03">
-      <div class="prod-top"><span class="prod-no">3호 건강보험료</span><span class="prod-ver">2027년형 v2.0</span></div>
+      <div class="prod-top"><span class="prod-no">건강보험료</span><span class="prod-ver">2027년형 v2.0</span></div>
       <h3>퇴직 후 건강보험료 한 장 결정 판정표</h3>
       <p class="one">퇴직하면 건강보험료, 세 가지 길 중 어디가 유리한지 한 장으로 비교</p>
       <p><b>임의계속가입</b> · <b>지역가입자</b> · <b>피부양자(0원)</b>를 같은 기준·같은 숫자로 견줍니다. 36개월 총액과 신청 기한까지 한 장으로 판정합니다.</p>
@@ -732,7 +749,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
         <li><b>3_안내판.pdf</b> — 9쪽 A4, 국민건강보험공단 1577-1000 질문 14문항</li>
       </ul>
       <p class="fine">무료 맛보기: 퇴직 후 건강보험료 맛보기 계산기</p>
-      <a class="go" href="./health.html">3호 건강보험료 상세 페이지 보기 →</a>
+      <a class="go" href="./health.html">건강보험료 상세 페이지 보기 →</a>
     </article>
   </div>
 </section>
@@ -776,7 +793,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
           <div class="ftags"><i class="tag t-pc">PC</i><i class="tag">4시트 · 자동 수식</i></div>
         </div>
       </div>
-      <p>PC용 엑셀 4시트 — 사용법 / 무료_맛보기 / 유료 판정판 / 예시검산_3건. 1호 자동 수식 154개 · 2호 239개 · 3호 308개. 노란 입력칸만 채우면 결과 칸이 자동으로 바뀝니다.</p>
+      <p>PC용 엑셀 4시트 — 사용법 / 무료_맛보기 / 유료 판정판 / 예시검산_3건. 주담대 자동 수식 154개 · 국민연금 239개 · 건강보험료 308개. 노란 입력칸만 채우면 결과 칸이 자동으로 바뀝니다.</p>
     </li>
     <li class="part">
       <div class="part-head">
@@ -786,7 +803,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
           <div class="ftags"><i class="tag t-pdf">인쇄</i><i class="tag">9쪽 A4 · 전화 질문 체크리스트</i></div>
         </div>
       </div>
-      <p>9쪽 A4 안내판 — 읽기 15분 분량. 전화할 때 펴 놓고 그대로 읽어 묻는 질문 체크리스트(1호 은행 4개 · 2호 1355 13문항 · 3호 1577-1000 14문항)가 들어 있습니다.</p>
+      <p>9쪽 A4 안내판 — 읽기 15분 분량. 전화할 때 펴 놓고 그대로 읽어 묻는 질문 체크리스트(주담대 은행 4개 · 국민연금 1355 13문항 · 건강보험료 1577-1000 14문항)가 들어 있습니다.</p>
     </li>
   </ol>
   <p class="fine">※ 실제 배포 폴더의 파일 이름에는 상품 이름이 붙어 있습니다(예: 1_폰계산기_주담대.html). 번호 순서(0 → 1 → 2 → 3)는 같습니다.</p>
@@ -796,7 +813,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     <ol class="pr-list">
       <li><span class="pr-no">1</span><div><b>폰으로 바로 쓰는 오프라인 HTML 포함 4종 구성</b><p>사용법 HTML · 폰 계산기 HTML · 엑셀 4시트 · 9쪽 A4 안내판. 폰 계산기는 앱·인터넷·로그인 없이 브라우저에서 바로 열립니다.</p></div></li>
       <li><span class="pr-no">2</span><div><b>한글 금액 표시 · 3줄 쉬운 해설</b><p>숫자를 넣으면 ‘이천만 원’처럼 한글 금액을 함께 보여 주고, 어려운 결과는 3줄 해설로 풀어 씁니다.</p></div></li>
-      <li><span class="pr-no">3</span><div><b>전화 질문 체크리스트</b><p>1호는 은행 전화 질문 4개, 2호는 국민연금공단 1355 질문 13문항, 3호는 국민건강보험공단 1577-1000 질문 14문항이 안내판에 들어 있습니다.</p></div></li>
+      <li><span class="pr-no">3</span><div><b>전화 질문 체크리스트</b><p>주담대는 은행 전화 질문 4개, 국민연금은 국민연금공단 1355 질문 13문항, 건강보험료는 국민건강보험공단 1577-1000 질문 14문항이 안내판에 들어 있습니다.</p></div></li>
       <li><span class="pr-no">4</span><div><b>50대 초보 눈높이 동선</b><p>① 입력 → ② 결과 보기 ↓ 버튼 → ③ 한 장 판정. 번호 순서대로 누르면 됩니다.</p></div></li>
     </ol>
   </div>
@@ -819,17 +836,17 @@ details.hero-more .hero-chips{margin:0 0 8px;}
       <span role="columnheader" class="ft-paid-h">유료 판정판에서 더해지는 것</span>
     </div>
     <div class="ft-row" role="row">
-      <span class="ft-k" role="rowheader">1호 주담대</span>
+      <span class="ft-k" role="rowheader">주담대</span>
       <span class="ft-f" role="cell">1개월차 단순 이자 절감액 · 남은 만기 총 이자 절감 · 월 납입 비교 (수수료 차감 전)</span>
       <span class="ft-p" role="cell">수수료·부대비용을 뺀 <b>순절감액</b> + <b>본전 개월</b> + <b>신호등 판정</b> · 상환방식 3종 · 중도상환 vs 비상금 · 먼저 할 일 1·2·3순위 · 예시 3건 · 9쪽 안내판(은행 질문 4개) · 엑셀 4시트(자동 수식 154개)</span>
     </div>
     <div class="ft-row" role="row">
-      <span class="ft-k" role="rowheader">2호 국민연금</span>
+      <span class="ft-k" role="rowheader">국민연금</span>
       <span class="ft-f" role="cell">반납·추납 단순 요약 (② 한 달에 얼마 더 받나 · ③ 몇 살부터 이득인가)</span>
       <span class="ft-p" role="cell">반납 / 추납 / 둘 다 안 함 <b>3열 판정표</b> · 공단 안내값 입력 · 세금 돌려받는 참고치 · 예시 3건 · 9쪽 안내판(1355 질문 13문항) · 엑셀 4시트(자동 수식 239개)</span>
     </div>
     <div class="ft-row" role="row">
-      <span class="ft-k" role="rowheader">3호 건강보험료</span>
+      <span class="ft-k" role="rowheader">건강보험료</span>
       <span class="ft-f" role="cell">임의계속가입 vs 지역가입자 — 한 달 월액 비교</span>
       <span class="ft-p" role="cell">임의계속가입 / 지역가입자 / 피부양자(0원) <b>3열 비교</b> + <b>36개월 총액</b> · 피부양자 판정 · 신청 기한 체크 · 예시 3건 · 9쪽 안내판(1577-1000 질문 14문항) · 엑셀 4시트(자동 수식 308개)</span>
     </div>
@@ -850,14 +867,14 @@ details.hero-more .hero-chips{margin:0 0 8px;}
 
       <div class="intro-note" role="note">
         <b>입문형 3,900원은 따로 파는 단품입니다.</b>
-        <span>1·2·3호 정식판 묶음 할인(2개 27,000원 · 3개 39,000원)에는 들어가지 않습니다.</span>
+        <span>정식판 3종 묶음 할인(2개 27,000원 · 3개 39,000원)에는 들어가지 않습니다.</span>
       </div>
 
   <div class="price-grid">
     <div class="pr-card">
       <span class="pr-tag">개별 1개</span>
       <h3>14,900원</h3>
-      <p class="pr-who">1호 주담대 · 2호 국민연금 · 3호 건강보험료 중 <b>1개 선택</b></p>
+      <p class="pr-who">주담대 · 국민연금 · 건강보험료 중 <b>1개 선택</b></p>
       <p class="pr-orig">정가 14,900원 · 할인 없음</p>
     </div>
     <div class="pr-card pr-deal">
@@ -869,7 +886,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     <div class="pr-card pr-deal">
       <span class="pr-tag">3개 묶음 · 5,700원 할인</span>
       <h3>39,000원</h3>
-      <p class="pr-who"><b>1호 + 2호 + 3호 전체</b> · 파일 4개 × 3세트</p>
+      <p class="pr-who"><b>주담대 + 국민연금 + 건강보험료 전체</b> · 파일 4개 × 3세트</p>
       <p class="pr-orig">개별가 합계 44,700원 · 할인율 12.8% · 1개당 13,000원</p>
     </div>
   </div>
@@ -915,7 +932,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
       <span class="pr-tk" role="rowheader">포함되는 상품</span>
       <span role="cell">셋 중 선택 1개</span>
       <span role="cell">셋 중 선택 2개</span>
-      <span role="cell">1호 + 2호 + 3호 전체</span>
+      <span role="cell">주담대 + 국민연금 + 건강보험료 전체</span>
     </div>
   </div>
   <p class="fine">※ 정가는 개별 가격(14,900원)을 그대로 더한 금액입니다. 부풀린 정가·기간 한정 문구는 넣지 않았습니다. 2개 묶음은 세 상품 중 원하는 2개를 고르시면 됩니다.</p>
@@ -933,11 +950,11 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   </div>
   <div class="faq">
     <h3><span class="q">Q</span> 1개만 사도 되나요? 어떤 걸 골라야 할지 모르겠어요.</h3>
-    <p>네, 1개(14,900원)만 사셔도 됩니다. 지금 고민이 주담대 갈아타기면 1호, 국민연금 반납·추납이면 2호, 퇴직 후 건강보험료면 3호입니다. 각 상품의 무료 맛보기로 먼저 감을 잡아 보세요.</p>
+    <p>네, 1개(14,900원)만 사셔도 됩니다. 지금 고민이 주담대 갈아타기면 주담대 판정판, 국민연금 반납·추납이면 국민연금 판정표, 퇴직 후 건강보험료면 건강보험료 판정표입니다. 각 상품의 무료 맛보기로 먼저 감을 잡아 보세요.</p>
   </div>
   <div class="faq">
     <h3><span class="q">Q</span> 2개 묶음(27,000원)은 아무거나 2개 고를 수 있나요?</h3>
-    <p>네. 1호 주담대 · 2호 국민연금 · 3호 건강보험료 중 원하시는 2개를 고르시면 됩니다. 실제 개별가 합계 29,800원에서 2,800원(9.4%)을 뺀 가격이고, 1개당 13,500원입니다.</p>
+    <p>네. 주담대 · 국민연금 · 건강보험료 중 원하시는 2개를 고르시면 됩니다. 실제 개별가 합계 29,800원에서 2,800원(9.4%)을 뺀 가격이고, 1개당 13,500원입니다.</p>
   </div>
   <div class="faq">
     <h3><span class="q">Q</span> 3개 묶음(39,000원)은 얼마를 아끼는 건가요?</h3>
@@ -967,7 +984,7 @@ details.hero-more .hero-chips{margin:0 0 8px;}
     </div>
   </div>
   <div class="contact-box">
-    <p>상품 구성·결제·환불에 대해 궁금한 점은 아래 이메일로 보내 주세요. 보내실 때 <b>상품 이름(1호·2호·3호)</b>을 함께 적어 주시면 더 빠르게 답변드릴 수 있습니다.</p>
+    <p>상품 구성·결제·환불에 대해 궁금한 점은 아래 이메일로 보내 주세요. 보내실 때 <b>상품 이름(주담대·국민연금·건강보험료)</b>을 함께 적어 주시면 더 빠르게 답변드릴 수 있습니다.</p>
     <p class="contact-mail"><span>문의 이메일</span><b>kunwon73@gmail.com</b></p>
     <p class="fine">※ 이 페이지는 로그인·결제 없이 누구나 볼 수 있는 공개 안내 페이지입니다.</p>
   </div>
@@ -995,15 +1012,15 @@ details.hero-more .hero-chips{margin:0 0 8px;}
   <div class="src-box">
     <h3>계산 기준 · 출처 (2027년)</h3>
     <ul>
-      <li>1호 주담대: 고정금리 기준 단순 시뮬레이션 · 인지세 법정 고정(은행과 반반 부담), 근저당 말소·국민주택채권 할인은 통상 참고치 · 실제 조건 확인: 거래 은행 또는 한국주택금융공사(보금자리론)</li>
-      <li>2호 국민연금: 2027년 국민연금 보험료율 10%(2026년 9.5% · 2028년 10.5%) · A값 3,193,511원(2026년 공시 기준) · 수령 개시 나이 61~65세 · 반납금·추납보험료는 국민연금법 제78조·제92조 기준 · 기준소득월액 상·하한 410,000~6,590,000원(2026.7~2027.6) · 최종 확인: 국민연금공단 1355</li>
-      <li>3호 건강보험료(2027년형 v2.0): 2027년 건강보험료율 7.19% 동결 · 장기요양보험료율 0.9994%(건강보험료의 13.90%) · 재산 점수당 211.5원·재산 기본공제 1억 원 · 하한 20,160원·상한 4,715,790원 · 최종 확인: 국민건강보험공단 1577-1000</li>
+      <li>주담대: 고정금리 기준 단순 시뮬레이션 · 인지세 법정 고정(은행과 반반 부담), 근저당 말소·국민주택채권 할인은 통상 참고치 · 실제 조건 확인: 거래 은행 또는 한국주택금융공사(보금자리론)</li>
+      <li>국민연금: 2027년 국민연금 보험료율 10%(2026년 9.5% · 2028년 10.5%) · A값 3,193,511원(2026년 공시 기준) · 수령 개시 나이 61~65세 · 반납금·추납보험료는 국민연금법 제78조·제92조 기준 · 기준소득월액 상·하한 410,000~6,590,000원(2026.7~2027.6) · 최종 확인: 국민연금공단 1355</li>
+      <li>건강보험료(2027년형 v2.0): 2027년 건강보험료율 7.19% 동결 · 장기요양보험료율 0.9994%(건강보험료의 13.90%) · 재산 점수당 211.5원·재산 기본공제 1억 원 · 하한 20,160원·상한 4,715,790원 · 최종 확인: 국민건강보험공단 1577-1000</li>
       <li>세 상품 모두 세금·건강보험료·물가상승·경감·조정 등을 반영하지 않은 참고용 시산표이며, 개인 맞춤형 금융·세무·법률 자문이 아닙니다.</li>
       <li>계산 기준 2027년 1월 · 상품 파일은 오프라인 단일 HTML · 외부 연결 0 · 검산: 엑셀 수식 재계산·HTML 계산 코어·독립 검산 대조</li>
     </ul>
   </div>
   <p class="blog-link"><a href="https://blog.naver.com/sosadman" target="_blank" rel="noopener">돈셈표 블로그(sosadman)에서 최신 안내·후속 글 보기 →</a></p>
-  <p class="foot-note">돈셈표 · 1·2·3호 한 장 결정 판정판 통합 안내<br>이 상세 설명 페이지는 로그인·결제 없이 누구나 볼 수 있는 공개 안내 페이지입니다.</p>
+  <p class="foot-note">돈셈표 · 한 장 결정 판정판 3종 통합 안내<br>이 상세 설명 페이지는 로그인·결제 없이 누구나 볼 수 있는 공개 안내 페이지입니다.</p>
 </footer>
 
 </div>
@@ -1028,7 +1045,7 @@ const PRODUCTS = [
     price: '3,900원',
     name: '2027년 월급에서 더 빠지는 4대보험 한 장 판정표',
     effect: '월급 400만 원(비과세 식대 20만 원 포함)이면 2026년보다 매달 +14,330원 · 1년 +171,960원 (가정 예시)',
-    note: '※ 3,900원 단품 · 1·2·3호 묶음 할인 대상 아님',
+    note: '※ 3,900원 단품 · 정식판 3종 묶음 할인 대상 아님',
     href: './starter-salary-2027.html',
     keywords: [
       '월급','봉급','급여','급여명세서','실수령','실수령액','4대보험','사대보험','세금','공제',
@@ -1037,7 +1054,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 'mortgage', cat: 'loan', badge: '1호', badgeCls: 'pbadge-no',
+    id: 'mortgage', cat: 'loan', badge: '주담대', badgeCls: 'pbadge-no',
     price: '14,900원',
     name: '주담대 대환·중도상환 손익 판정판',
     effect: '주담대 갈아타기, 수수료까지 빼고 본전 몇 개월? 한눈에 비교',
@@ -1050,7 +1067,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 'pension', cat: 'pension', badge: '2호', badgeCls: 'pbadge-no',
+    id: 'pension', cat: 'pension', badge: '국민연금', badgeCls: 'pbadge-no',
     price: '14,900원',
     name: '국민연금 반납·추납 판정표',
     effect: '국민연금 반납·추납, 얼마 내고 한 달에 얼마 더 받고 몇 살부터 이득인지 한눈에 비교',
@@ -1062,7 +1079,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 'health', cat: 'health', badge: '3호', badgeCls: 'pbadge-no',
+    id: 'health', cat: 'health', badge: '건강보험료', badgeCls: 'pbadge-no',
     price: '14,900원',
     name: '퇴직 후 건강보험료 한 장 결정 판정표',
     effect: '퇴직하면 건강보험료, 세 가지 길 중 어디가 유리한지 한 장으로 비교',
@@ -1292,6 +1309,24 @@ window.addEventListener('hashchange', function(){ handleSearchHash(); gnavApplyH
 
 gnavSpy();
 render();
+</script>
+<script>
+/* ══ 상단 바 터치·클릭 순간 갈색/골드 강조 (2027-01-02) ══ */
+(function(){
+  var btns = document.querySelectorAll('.gnav-btn');
+  Array.prototype.forEach.call(btns, function(b){
+    var timer = 0;
+    function on(){ b.classList.add('is-active'); clearTimeout(timer); }
+    function off(delay){ clearTimeout(timer); timer = setTimeout(function(){ b.classList.remove('is-active'); }, delay || 0); }
+    b.addEventListener('touchstart', function(){ on(); }, {passive:true});
+    b.addEventListener('touchend', function(){ off(420); }, {passive:true});
+    b.addEventListener('touchcancel', function(){ b.classList.remove('is-active'); }, {passive:true});
+    b.addEventListener('mousedown', function(){ on(); });
+    b.addEventListener('mouseup', function(){ off(360); });
+    b.addEventListener('mouseleave', function(){ b.classList.remove('is-active'); });
+    b.addEventListener('click', function(){ on(); off(420); });
+  });
+})();
 </script>
 </body>
 </html>

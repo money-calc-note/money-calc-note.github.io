@@ -143,25 +143,68 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
 .blog-link{margin:16px 0 0;padding:11px 14px;border-radius:12px;background:#fff;border:1.5px solid #DEC07A;text-align:center;font-size:13.5px;font-weight:800;line-height:1.45;word-break:keep-all;}
 .blog-link a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;}
 
-/* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) ══ */
+
+/* ══ 무료 계산기 구역 (2027-01-02 맨 위 배치) ══ */
+.free{margin-top:14px;}
+.free-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;}
+.free-label{display:inline-block;padding:4px 11px;border-radius:999px;background:#8B5A2B;border:1.5px solid #E8C77A;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:-0.01em;}
+.free-title{margin:0;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.3;}
+.free-lead{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--muted);font-weight:600;word-break:keep-all;}
+.free-lead b{color:var(--navy);font-weight:800;}
+.fcalc{display:block;background:#8B5A2B;border:2px solid #E8C77A;border-radius:18px;padding:14px 14px 12px;text-decoration:none;color:#fff;box-shadow:0 6px 18px rgba(139,90,43,.26);}
+.fcalc:active{transform:scale(.99);}
+.fcalc-top{display:flex;align-items:center;gap:12px;}
+.fcalc-ico{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1;}
+.fcalc-body{display:grid;gap:3px;min-width:0;}
+.fcalc-tag{font-size:11.5px;font-weight:800;color:#FFE9B0;letter-spacing:.01em;line-height:1.3;}
+.fcalc-name{font-size:18px;font-weight:900;letter-spacing:-0.02em;line-height:1.25;word-break:keep-all;}
+.fcalc-desc{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:#F6E7CB;line-height:1.5;word-break:keep-all;}
+.fcalc-go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:12px;background:#FFF3D0;color:#6E441E;font-size:14.5px;font-weight:900;letter-spacing:-0.01em;}
+.free-note{margin:12px 0 8px;font-size:13px;font-weight:800;color:var(--navy);}
+.free-others{display:grid;gap:8px;}
+.fcard{display:flex;align-items:center;gap:10px;min-height:56px;background:#fff;border:1.5px solid #D8D2C5;border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--text);box-shadow:0 2px 8px rgba(23,40,68,.05);}
+.fcard:active{transform:scale(.99);}
+.fcard-ico{flex:0 0 auto;font-size:22px;line-height:1;}
+.fcard-body{display:grid;gap:2px;min-width:0;}
+.fcard-name{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.3;word-break:keep-all;}
+.fcard-kinds{font-size:12.5px;font-weight:700;color:#7A6634;line-height:1.4;word-break:keep-all;}
+.fcard-blog{border-color:#DEC07A;background:#FBF3DF;}
+
+/* ══ 상단 고정 바로가기 바 + 🔍 검색 버튼 (2027-01-01) · 무료 계산기·터치 강조 (2027-01-02) ══ */
 .gnav{position:sticky;top:0;z-index:100;background:var(--navy,#14213D);border-bottom:2px solid var(--gold,#C99A2E);box-shadow:0 2px 12px rgba(20,33,61,.28);}
 .gnav-in{max-width:720px;margin:0 auto;display:flex;align-items:stretch;gap:6px;padding:8px 10px;}
-.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.9);background:rgba(255,255,255,.13);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;}
+.gnav-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 5px;border-radius:10px;border:1.5px solid rgba(227,191,107,.9);background:rgba(255,255,255,.13);color:var(--gold-2,#F7DA8B);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease,box-shadow .12s ease,transform .08s ease;}
 .gnav-btn.is-on{background:var(--gold-2,#F7DA8B);border-color:#FFF3D0;color:var(--navy,#14213D);box-shadow:0 0 0 2px rgba(227,191,107,.45);}
-.gnav-btn:active{transform:scale(.98);}
 .gnav-search{flex:0 0 auto;background:transparent;border:1.5px solid var(--gold-2,#F7DA8B);color:#FFFFFF;padding:0 11px;}
-.gnav-search:hover{border-color:#FFFFFF;}
 .gnav-search.is-on,.gnav-search:focus-visible{background:var(--gold-2,#F7DA8B);border-color:var(--gold-2,#F7DA8B);color:var(--navy,#14213D);}
 .gnav-search:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;}
-@media (max-width:389px){
-  .gnav-in{gap:5px;padding:8px 8px;}
-  .gnav-btn{font-size:12.5px;letter-spacing:-0.04em;padding:0 3px;}
-  .gnav-search{padding:0 8px;}
-}
-@media (max-width:339px){
-  .gnav-in{gap:4px;padding:7px 6px;}
-  .gnav-btn{font-size:11.5px;letter-spacing:-0.045em;padding:0 2px;}
+/* 터치·클릭·hover 순간 갈색/골드톤 강조 (2027-01-02) */
+.gnav-btn:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;}
+.gnav-btn:active,.gnav-btn.is-active{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.8);transform:scale(.97);}
+/* 맨 앞 [무료 계산기] 버튼: 금테 강조, 터치/클릭/hover 시 진한 갈색 + 흰 글자 */
+.gnav-free{background:rgba(154,107,47,.38);border:2px solid var(--gold-2,#F7DA8B);color:#FFFFFF;font-weight:900;letter-spacing:-0.045em;}
+.gnav-free:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.55);}
+.gnav-free:active,.gnav-free.is-active{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2.5px rgba(247,218,139,.85);transform:scale(.96);}
+.gnav-free:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;}
+/* index.html: [무료 계산기] 기본 활성 표시 (갈색·골드) */
+.gnav-free.is-on{background:#8B5A2B;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.75);}
+.gnav-free.is-on:hover{background:#9A6B2F;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2px rgba(247,218,139,.55);}
+.gnav-free.is-on:active,.gnav-free.is-on.is-active{background:#6E441E;border-color:#FFF3D0;color:#FFFFFF;box-shadow:0 0 0 2.5px rgba(247,218,139,.9);transform:scale(.96);}
+@media (max-width:520px){
+  .gnav-in{gap:4px;padding:7px 7px;}
+  .gnav-btn{font-size:13px;letter-spacing:-0.05em;padding:0 3px;min-height:44px;}
   .gnav-search{padding:0 6px;}
+  .gnav-free{letter-spacing:-0.055em;}
+}
+@media (max-width:374px){
+  .gnav-in{gap:3px;padding:6px 5px;}
+  .gnav-btn{font-size:12px;letter-spacing:-0.055em;padding:0 2px;}
+  .gnav-search{padding:0 5px;}
+}
+@media (max-width:330px){
+  .gnav-in{gap:2px;padding:6px 4px;}
+  .gnav-btn{font-size:10.8px;letter-spacing:-0.055em;padding:0 1px;}
+  .gnav-search{padding:0 4px;}
 }
 /* 고정 바(.gnav, 높이 60~62px)에 앵커 제목이 가리지 않도록 넉넉히 */
 [id]{scroll-margin-top:76px;}
@@ -171,6 +214,7 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
 <body>
 <nav class="gnav" id="gnav" aria-label="빠른 바로가기">
   <div class="gnav-in">
+    <a class="gnav-btn gnav-free is-on" data-nav="free" href="#free" aria-current="true">무료 계산기</a>
     <a class="gnav-btn" data-nav="all" href="./bundle.html">전체 상품</a>
     <a class="gnav-btn" data-nav="starter" href="./starter-salary-2027.html">입문 3,900원</a>
     <a class="gnav-btn" data-nav="howto" href="./bundle.html#howto">구매법</a>
@@ -180,64 +224,67 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
 </nav>
 <div class="wrap">
   <div class="hero">
-    <h1>내 상황 버튼 하나 → 1분 판정</h1>
-    <p>앱 설치·로그인 없이 숫자만 넣으면 끝입니다.</p>
-    <span class="badge">돈셈표 · 무료 맛보기</span>
+    <h1>돈셈표 · 무료 계산기 모음</h1>
+    <p>앱 설치·로그인 없이 무료 계산기로 먼저 확인하고, 필요할 때만 판정표를 보세요.</p>
+    <span class="badge">주담대 갈아타기 무료 계산기 · 바로 아래 ↓</span>
   </div>
 
-  <div class="starter">
-    <h2 class="starter-title">처음이면 입문형 3,900원부터</h2>
-    <a class="sbtn" href="./starter-salary-2027.html">
-      <span class="s-top"><span class="s-pill">입문형</span><span class="s-price">3,900원</span></span>
-      <span class="s-name">2027년 월급에서 더 빠지는 4대보험 한 장 판정표</span>
-      <span class="s-line">월급 400만 원(비과세 식대 20만 원 포함)이면 2026년보다 <b>매달 +14,330원 · 1년 +171,960원</b> (가정 예시)</span>
-      <span class="s-line">PDF 1장 + 오프라인 단일 HTML 계산기 · 상품 파일 외부 연결 0</span>
-      <span class="s-go">자세히 보기 →</span>
-    </a>
-  </div>
+  <!-- ══ 무료 계산기 구역: 히어로 바로 아래 맨 위 (2027-01-02) ══ -->
+  <section class="free" id="free" aria-labelledby="freeTitle">
+    <div class="free-head">
+      <span class="free-label">무료 계산기</span>
+      <h2 class="free-title" id="freeTitle">먼저 무료로 확인해 보세요</h2>
+    </div>
+    <p class="free-lead">지금 바로 무료로 계산할 수 있는 것은 <b>주담대 갈아타기 계산기 1종</b>입니다. 나머지 주제는 유료 상세 판정표와 블로그 무료 가이드에서 확인하세요.</p>
 
-  <div class="quick">
-    <h2 class="quick-title">내 상황 바로 고르기</h2>
-    <a class="qbtn" href="#calc">
-      <span class="qemoji">🏠</span>
-      <span class="qbody">
-        <span class="qmain">집 대출 갈아탈까?</span>
-        <span class="qsub">아래에서 바로 계산 ↓</span>
+    <a class="fcalc" id="freeCalc" href="#calc">
+      <span class="fcalc-top">
+        <span class="fcalc-ico" aria-hidden="true">🏠</span>
+        <span class="fcalc-body">
+          <span class="fcalc-tag">무료 바로 계산 · 설치·로그인 없음</span>
+          <span class="fcalc-name">주담대 갈아타기 무료 계산기</span>
+        </span>
       </span>
-      <span class="qgo">→</span>
+      <span class="fcalc-desc">남은 원금·현재 금리·갈아탈 금리·남은 기간만 넣으면 1개월차 이자 절감액과 만기까지 총 이자 절감액을 바로 계산합니다.</span>
+      <span class="fcalc-go">무료로 계산하기 ↓</span>
     </a>
-    <a class="qbtn" href="./pension.html">
-      <span class="qemoji">👴</span>
-      <span class="qbody">
-        <span class="qmain">국민연금 더 낼까?</span>
-        <span class="qsub">반납? 추납? 1분 판정</span>
-      </span>
-      <span class="qgo">→</span>
-    </a>
-    <a class="qbtn" href="./health.html">
-      <span class="qemoji">🏥</span>
-      <span class="qbody">
-        <span class="qmain">퇴직 후 건보료 얼마?</span>
-        <span class="qsub">세 가지 길 한눈 비교</span>
-      </span>
-      <span class="qgo">→</span>
-    </a>
-    <a class="qbtn qgold" href="./bundle.html">
-      <span class="qemoji">📦</span>
-      <span class="qbody">
-        <span class="qmain">3개 한 번에 보기</span>
-        <span class="qsub">가격표 · 구매 방법</span>
-      </span>
-      <span class="qgo">→</span>
-    </a>
-
-    <p class="price-note">정식판 1호 주담대 · 2호 국민연금 · 3호 건강보험료는 <b>개별 14,900원</b> (2개 묶음 27,000원 · 3개 묶음 39,000원).</p>
-
-    <details class="about">
+    <details style="margin-top:10px" class="about">
       <summary>이 계산기가 뭐하는 건가요?</summary>
       <p>앱 설치·로그인 없이 숫자만 넣으면 금리를 낮췄을 때 줄어드는 이자를 바로 계산합니다. 입력한 숫자는 기기 밖으로 나가지 않습니다.</p>
     </details>
-  </div>
+
+    <p class="free-note">다른 주제도 궁금하다면</p>
+    <div class="free-others">
+      <a class="fcard" href="./pension.html">
+        <span class="fcard-ico" aria-hidden="true">👴</span>
+        <span class="fcard-body">
+          <span class="fcard-name">국민연금 반납·추납</span>
+          <span class="fcard-kinds">유료 상세 판정표 보기 → · 개별 14,900원</span>
+        </span>
+      </a>
+      <a class="fcard" href="./health.html">
+        <span class="fcard-ico" aria-hidden="true">🏥</span>
+        <span class="fcard-body">
+          <span class="fcard-name">퇴직 후 건강보험료</span>
+          <span class="fcard-kinds">유료 상세 판정표 보기 → · 개별 14,900원</span>
+        </span>
+      </a>
+      <a class="fcard" href="./starter-salary-2027.html">
+        <span class="fcard-ico" aria-hidden="true">💼</span>
+        <span class="fcard-body">
+          <span class="fcard-name">2027년 4대보험 한 장 판정표</span>
+          <span class="fcard-kinds">입문형 상세 판정표 보기 → · 3,900원</span>
+        </span>
+      </a>
+      <a class="fcard fcard-blog" href="https://blog.naver.com/sosadman" target="_blank" rel="noopener">
+        <span class="fcard-ico" aria-hidden="true">📝</span>
+        <span class="fcard-body">
+          <span class="fcard-name">돈셈표 블로그 무료 가이드</span>
+          <span class="fcard-kinds">블로그 무료 가이드 보기 →</span>
+        </span>
+      </a>
+    </div>
+  </section>
 
   <div class="card" id="calc">
     <h2 class="section-title">내 대출 숫자만 입력하세요</h2>
@@ -321,6 +368,56 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom));}
     <h3>절감액은 확인하셨죠?</h3>
     <p>수수료까지 빼고도 이득인지, <b>본전 개월 판정판</b>에서 확인하세요.</p>
     <a class="cta-tag" href="./bundle.html" style="text-decoration:none;">유료 판정판 · 개별 14,900원</a>
+  </div>
+
+  <div class="starter">
+    <h2 class="starter-title">처음이면 입문형 3,900원부터</h2>
+    <a class="sbtn" href="./starter-salary-2027.html">
+      <span class="s-top"><span class="s-pill">입문형</span><span class="s-price">3,900원</span></span>
+      <span class="s-name">2027년 월급에서 더 빠지는 4대보험 한 장 판정표</span>
+      <span class="s-line">월급 400만 원(비과세 식대 20만 원 포함)이면 2026년보다 <b>매달 +14,330원 · 1년 +171,960원</b> (가정 예시)</span>
+      <span class="s-line">PDF 1장 + 오프라인 단일 HTML 계산기 · 상품 파일 외부 연결 0</span>
+      <span class="s-go">자세히 보기 →</span>
+    </a>
+  </div>
+
+  <div class="quick">
+    <h2 class="quick-title">내 상황 바로 고르기</h2>
+    <a class="qbtn" href="#calc">
+      <span class="qemoji">🏠</span>
+      <span class="qbody">
+        <span class="qmain">집 대출 갈아탈까?</span>
+        <span class="qsub">맨 위 무료 계산기에서 바로 계산 ↑</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+    <a class="qbtn" href="./pension.html">
+      <span class="qemoji">👴</span>
+      <span class="qbody">
+        <span class="qmain">국민연금 더 낼까?</span>
+        <span class="qsub">반납? 추납? 1분 판정</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+    <a class="qbtn" href="./health.html">
+      <span class="qemoji">🏥</span>
+      <span class="qbody">
+        <span class="qmain">퇴직 후 건보료 얼마?</span>
+        <span class="qsub">세 가지 길 한눈 비교</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+    <a class="qbtn qgold" href="./bundle.html">
+      <span class="qemoji">📦</span>
+      <span class="qbody">
+        <span class="qmain">3개 한 번에 보기</span>
+        <span class="qsub">가격표 · 구매 방법</span>
+      </span>
+      <span class="qgo">→</span>
+    </a>
+
+    <p class="price-note">정식판 주담대 · 국민연금 · 건강보험료는 <b>개별 14,900원</b> (2개 묶음 27,000원 · 3개 묶음 39,000원).</p>
+
   </div>
 
   <p class="blog-link"><a href="https://blog.naver.com/sosadman" target="_blank" rel="noopener">돈셈표 블로그(sosadman)에서 최신 안내·후속 글 보기 →</a></p>
@@ -431,6 +528,24 @@ document.querySelectorAll('#methodSeg button').forEach(btn => btn.addEventListen
   update();
 }));
 update();
+</script>
+<script>
+/* ══ 상단 바 터치·클릭 순간 갈색/골드 강조 (2027-01-02) ══ */
+(function(){
+  var btns = document.querySelectorAll('.gnav-btn');
+  Array.prototype.forEach.call(btns, function(b){
+    var timer = 0;
+    function on(){ b.classList.add('is-active'); clearTimeout(timer); }
+    function off(delay){ clearTimeout(timer); timer = setTimeout(function(){ b.classList.remove('is-active'); }, delay || 0); }
+    b.addEventListener('touchstart', function(){ on(); }, {passive:true});
+    b.addEventListener('touchend', function(){ off(420); }, {passive:true});
+    b.addEventListener('touchcancel', function(){ b.classList.remove('is-active'); }, {passive:true});
+    b.addEventListener('mousedown', function(){ on(); });
+    b.addEventListener('mouseup', function(){ off(360); });
+    b.addEventListener('mouseleave', function(){ b.classList.remove('is-active'); });
+    b.addEventListener('click', function(){ on(); off(420); });
+  });
+})();
 </script>
 </body>
 </html>
