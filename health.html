@@ -496,21 +496,33 @@ ul,ol{margin:0;padding:0;}
           <div class="f-hint">어디서 확인? 급여명세서·건강보험료 납부확인서 (급여명세서 건강보험료 ÷ 3.595%) · 모르면 공단 1577-1000에 이 숫자만 물어보세요</div>
         </div>
         <div class="field">
-          <div class="field-top"><span class="f-label">퇴직 후 공적연금 (1년)</span><span class="f-unit">만 원 · 50%만 반영</span></div>
+          <div class="field-top"><span class="f-label">퇴직 후 공적연금 (1년) — 세대 합산</span><span class="f-unit">지역 보험료용 · 50%만 반영</span></div>
           <div class="f-input">1,200 <small>만 원</small></div>
           <div class="f-kr">= 1,200만 원 · 지역 반영 600만 원 (50%)</div>
           <div class="quick"><span>0</span><span>600만</span><span class="on">1,200만</span><span>1,500만</span><span>2,000만</span></div>
         </div>
         <div class="two">
           <div class="field">
-            <div class="field-top"><span class="f-label">퇴직 후 근로소득 (1년)</span><span class="f-unit">50%만 반영</span></div>
+            <div class="field-top"><span class="f-label">퇴직 후 근로소득 (1년) — 세대 합산</span><span class="f-unit">지역 보험료용 · 50%</span></div>
             <div class="f-input">0 <small>만 원</small></div>
             <div class="quick"><span class="on">0</span><span>1,200만</span><span>2,400만</span></div>
           </div>
           <div class="field">
-            <div class="field-top"><span class="f-label">사업·이자·배당·기타 (1년)</span><span class="f-unit">전액 반영</span></div>
+            <div class="field-top"><span class="f-label">사업·이자·배당·기타 (1년) — 세대 합산</span><span class="f-unit">지역 보험료용 · 전액</span></div>
             <div class="f-input">0 <small>만 원</small></div>
             <div class="quick"><span class="on">0</span><span>300만</span><span>1,000만</span></div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="field-top"><span class="f-label">피부양자 판정 — 본인 연 소득 합계</span><span class="f-unit">본인 한 사람 · 만 원</span></div>
+            <div class="f-input">1,200 <small>만 원</small></div>
+            <div class="f-hint">이자·배당·사업·근로·연금·기타를 전부 합한 본인 한 사람 소득(세대원 소득은 더하지 않음)</div>
+          </div>
+          <div class="field">
+            <div class="field-top"><span class="f-label">피부양자 판정 — 배우자 연 소득 합계</span><span class="f-unit">기혼자만 · 부부 각자</span></div>
+            <div class="f-input">0 <small>만 원</small></div>
+            <div class="f-hint">기혼자는 부부 모두 각자 요건 충족 · 미혼이면 0</div>
           </div>
         </div>
         <div class="two">
@@ -656,7 +668,8 @@ ul,ol{margin:0;padding:0;}
 
   <div class="card">
     <h3><span class="cno">E</span> 피부양자 0원 판정 &amp; 신청 기한 2개월</h3>
-    <p><b>피부양자</b> — 직장가입자인 가족(배우자·자녀·부모)이 있으면 자동 판정합니다. 연 합산소득 2,000만 원 이하 + 재산세 과세표준 5.4억 원 이하(또는 5.4억 초과~9억 &amp; 연소득 1,000만 원 이하)이면 ‘피부양자 등재 — 0원 (가장 유리)’으로 표시합니다. 공적연금은 받은 금액 전액을 소득으로 봅니다.</p>
+    <p><b>피부양자</b> — 직장가입자인 가족(배우자·자녀·부모)이 있으면 자동 판정합니다. <b>본인 한 사람</b>의 연간 소득 합계(이자·배당·사업·근로·연금·기타 전부 · 받은 금액 전액)가 2,000만 원 이하 + 재산세 과세표준 5.4억 원 이하(또는 5.4억 초과~9억 &amp; 본인 소득 합계 1,000만 원 이하)이면 ‘피부양자 등재 — 0원 (가장 유리)’으로 표시합니다. <b>기혼자는 부부 각자</b> 이 소득요건을 충족해야 합니다 — 본인 1,500만 · 배우자 1,000만이면 각자 2,000만 이하라 충족(두 사람 소득을 더하지 않음). 공적연금은 받은 금액 전액을 소득으로 봅니다.</p>
+    <p><b>두 기준은 다릅니다</b> — <b>지역가입자 보험료</b>의 소득·재산은 <b>세대 합산</b>(배우자 등 세대원 포함) 기준이고, <b>피부양자 소득요건</b>은 세대 합산이 아니라 <b>본인 한 사람</b> 소득 기준입니다(시행규칙 별표 1의2 가목·라목). 그래서 계산기 입력칸도 ‘지역가입자 보험료용 세대 합산 소득’ 3칸과 ‘피부양자 판정 — 본인·배우자 소득’ 2칸으로 나뉘어 있습니다. 결과 표에도 본인 소득·배우자 소득의 충족/초과를 각각 표시합니다.</p>
     <p><b>신청 기한</b> — 임의계속가입은 ‘최초 지역가입자 고지서 납부기한’부터 <b>2개월 안</b>에 신청해야 합니다. 기준 날짜는 퇴직일이 아니라 최초 지역가입자 고지서의 납부기한입니다. 놓치면 다시 신청할 수 없고, 최대 36개월입니다. 결과의 ‘④ 놓치면 안 되는 신청 기한’ 칸에 <b>납부기한 +2개월</b>로 표시됩니다.</p>
   </div>
 
@@ -676,7 +689,7 @@ ul,ol{margin:0;padding:0;}
       <div class="ex">
         <div class="ex-top"><span class="ex-tag">Case C</span><span class="ex-name">피부양자 0원 검토</span></div>
         <div class="ex-res"><strong>피부양자 등재 — 0원 (가장 유리)</strong></div>
-        <p>미등재 시 임의계속 월 <b>163,780원</b> vs 지역 월 <b>192,330원</b> → 임의계속 월 <b>28,550원</b> · 36개월 <b>1,027,800원</b> 적음 (경감·조정 반영 전)</p>
+        <p>가족 있음 · 본인 소득 1,500만(2,000만 이하) · 배우자 0 · 과세표준 3억(5.4억 이하) → 피부양자 등재 시 0원. 미등재 시 임의계속 월 <b>163,780원</b> vs 지역 월 <b>192,330원</b> → 임의계속 월 <b>28,550원</b> · 36개월 <b>1,027,800원</b> 적음 (경감·조정 반영 전)</p>
       </div>
     </div>
     <p class="fine">모두 가상의 가정 예시 · 경감·조정 반영 전 · 금액 비교 문구에는 항상 ‘(경감·조정 반영 전)’을 붙였습니다.</p>
@@ -761,7 +774,7 @@ ul,ol{margin:0;padding:0;}
     <div class="cmp-row" role="row">
       <span class="cmp-k" role="rowheader">피부양자 0원 판정</span>
       <span class="cmp-free" role="cell">없음</span>
-      <span class="cmp-paid" role="cell">있음 — 가족 유무·소득·재산 요건 자동 판정</span>
+      <span class="cmp-paid" role="cell">있음 — 가족 유무·본인·배우자 소득(부부 각자)·재산 요건 자동 판정</span>
     </div>
     <div class="cmp-row" role="row">
       <span class="cmp-k" role="rowheader">신청 기한 체크</span>
@@ -948,7 +961,7 @@ ul,ol{margin:0;padding:0;}
       <li>건강보험료율 7.19% — 국민건강보험법 시행령 제44조(2027년에도 1만분의 719 동결), 직장·지역 동일 · 직장가입자 본인 부담 3.595% · 임의계속가입자는 전액 7.19% 낸 뒤 50% 경감(보험료 경감고시 제9조, 경감 후 최소 2,000원)</li>
       <li>재산 점수당 금액 211.5원 · 재산 기본공제 1억 원 — 시행령 제44조②·별표4 (60개 등급) · 장기요양보험료율 0.9994% — 건강보험료 × 13.90% (노인장기요양보험법 시행령 제4조, 대통령령 제37003호, 2027.1.1. 시행)</li>
       <li>최저·상한 — 세대 월 건강보험료 하한 20,160원 · 상한 4,715,790원 (보건복지부 고시, 2027.1.1. 시행) · 평균소득 연 336만 원 이하 → 소득분 20,160원 + 재산분</li>
-      <li>피부양자 요건 — 국민건강보험법 시행규칙 제2조·별표 1의2: 연 합산소득 2,000만 원 이하 &amp; 재산세 과세표준 5.4억 원 이하, 또는 5.4억 초과~9억 이하 &amp; 연소득 1,000만 원 이하 (공적연금은 받은 금액 전액을 소득으로 봄)</li>
+      <li>피부양자 요건 — 국민건강보험법 시행규칙 제2조·별표 1의2 가목·라목: <b>본인 한 사람</b>의 연간 소득 합계(이자·배당·사업·근로·연금·기타 전부, 받은 금액 전액) 2,000만 원 이하 &amp; 재산세 과세표준 5.4억 원 이하, 또는 5.4억 초과~9억 이하 &amp; 본인 소득 합계 1,000만 원 이하 · <b>기혼자는 부부 모두 각자</b> 충족(부부 소득을 더하지 않음). 지역가입자 보험료의 소득·재산은 세대 합산 기준</li>
       <li>임의계속가입 — 국민건강보험법 제110조: 퇴직 전 18개월 중 직장가입자 기간 통산 1년 이상 · 최초 지역보험료 납부기한부터 2개월 이내 신청 · 최대 36개월</li>
       <li>재산세 과세표준 대략 추정 — 지방세법 시행령 제109조 (2026년): 1세대 1주택 공시가 3억 이하 43% · 3억 초과 6억 이하 44% · 6억 초과 45%, 그 밖의 주택 60%, 토지·건축물 70%</li>
       <li>경감·조정·주택금융부채 공제·임차주택 전월세 평가액·소득 반영 시기 차이는 반영하지 않음 · 자동차 보험료는 2024년 2월 폐지로 계산하지 않음 · 최종 확인: 국민건강보험공단 1577-1000</li>
